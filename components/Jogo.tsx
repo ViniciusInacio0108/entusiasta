@@ -9,11 +9,17 @@ import { montarResultado } from "@/dominio/regras/resultado";
 import { useDados } from "@/hooks/useDados";
 import { useDesafio } from "@/hooks/useDesafio";
 import { useDia } from "@/hooks/useDia";
+import { useVersao } from "@/hooks/useVersao";
+import { Versao } from "@/lib/enums";
 import { Abertura } from "./Abertura";
-import { ComoJogar } from "./ComoJogar";
-import { Garagem } from "./Garagem";
-import { JogoDoDia } from "./JogoDoDia";
-import { Resultado } from "./Resultado";
+import { celular } from "./celular";
+import { computador } from "./computador";
+import type { Paginas } from "./paginas";
+
+const VERSOES: Record<Versao, Paginas> = {
+  [Versao.Celular]: celular,
+  [Versao.Computador]: computador,
+};
 
 export function Jogo({ servicos }: { servicos: Servicos }) {
   const { catalogo, progresso, falhou, salvar, tentarDeNovo } =
@@ -60,26 +66,29 @@ function Desafio({
     catalogo,
   });
 
-  switch (tela) {
-    case Tela.ComoJogar:
-      return <ComoJogar aoJogar={() => irPara(Tela.Jogo)} />;
-    case Tela.Garagem:
-      return (
-        <Garagem
-          garagem={montarGaragem(progresso, dia, catalogo)}
-          aoVoltar={() => irPara(Tela.Jogo)}
-        />
-      );
-    case Tela.Resultado:
-      return (
+  const { Moldura, ComoJogar, JogoDoDia, Resultado, Garagem } =
+    VERSOES[useVersao()];
+
+  return (
+    <Moldura tela={tela} aoNavegar={irPara}>
+      {tela === Tela.ComoJogar && (
+        <ComoJogar aoJogar={() => irPara(Tela.Jogo)} />
+      )}
+      {tela === Tela.Jogo && <JogoDoDia {...desafio} aoNavegar={irPara} />}
+      {tela === Tela.Resultado && (
         <Resultado
           carro={carro}
           resultado={montarResultado(progresso, dia, carro, catalogo)}
           compartilhar={compartilhar}
           aoVerGaragem={() => irPara(Tela.Garagem)}
         />
-      );
-    case Tela.Jogo:
-      return <JogoDoDia {...desafio} aoNavegar={irPara} />;
-  }
+      )}
+      {tela === Tela.Garagem && (
+        <Garagem
+          garagem={montarGaragem(progresso, dia, catalogo)}
+          aoVoltar={() => irPara(Tela.Jogo)}
+        />
+      )}
+    </Moldura>
+  );
 }

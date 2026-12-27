@@ -7,6 +7,7 @@ import { Compartilhamento } from "@/dominio/enums";
 import type { Servicos } from "@/dominio/portas";
 import { PROGRESSO_INICIAL, type Progresso } from "@/dominio/regras/progresso";
 import { carroPorId } from "./apoio";
+import { simularTela } from "./tela";
 
 const ATRASO = 500;
 
@@ -64,6 +65,7 @@ function chutar(nome: string) {
 beforeEach(() => {
   vi.useFakeTimers();
   window.scrollTo = vi.fn();
+  simularTela({ computador: false });
 });
 
 afterEach(() => {

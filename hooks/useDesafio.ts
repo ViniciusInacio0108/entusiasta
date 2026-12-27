@@ -105,6 +105,11 @@ export function useDesafio({
   }
 
   function irPara(destino: Tela) {
+    // Solta o botão clicado. No menu do computador ele continua na tela, e o
+    // Enter acionaria o menu em vez de chutar.
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
     if (tela === Tela.ComoJogar) salvar(marcarComoVisto(progresso));
     setChutouAgora(false);
     setEscolhida(destino);

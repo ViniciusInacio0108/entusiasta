@@ -14,6 +14,14 @@ export enum Tecla {
 }
 
 export enum TamanhoDaPlaca {
+  /** Encolhe em celulares baixos, para caber tudo na tela. */
+  Compacta = "compacta",
   Normal = "normal",
   Grande = "grande",
+}
+
+/** Cada versão tem a sua pasta em components/. */
+export enum Versao {
+  Celular = "celular",
+  Computador = "computador",
 }

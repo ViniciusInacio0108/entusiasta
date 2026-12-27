@@ -22,6 +22,12 @@ const eslintConfig = defineConfig([
           message:
             "Dê um nome à cor em lib/cores.ts ou no @theme de app/globals.css.",
         },
+        {
+          selector:
+            ":matches(Literal[value=/\\blg:/], TemplateElement[value.raw=/\\blg:/])",
+          message:
+            "O que muda entre celular e computador fica em components/celular e components/computador.",
+        },
       ],
     },
   },

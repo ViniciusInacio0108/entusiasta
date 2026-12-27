@@ -29,6 +29,12 @@ export const EXEMPLOS: Exemplo[] = [
   exemplo("CORSA", 0, Marca.Ausente, "Não tem", "no nome."),
 ];
 
+export const EXPLICACAO = {
+  titulo: "Descubra o carro do dia",
+  texto:
+    "Você começa com uma dica e a carroceria, e tem 5 chances. Os três primeiros erros liberam a década, o país e a marca.",
+};
+
 /** A explicação abre sozinha só na primeira visita. */
 export function marcarComoVisto(progresso: Progresso): Progresso {
   return progresso.viuComoJogar
