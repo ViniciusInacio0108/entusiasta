@@ -27,6 +27,8 @@ Depois, abra http://localhost:3000.
 
 - `dados/carros.json`: os carros, com dicas e curiosidade. A origem é a planilha
   "Carros do jogo de letras".
+- `dados/fora-do-jogo.json`: carros guardados que o jogo não usa. Para um deles
+  voltar, mova para `carros.json` e coloque o id no fim do calendário.
 - `dados/calendario.json`: a ordem dos carros. **Coloque carros novos no fim**,
   para não mudar os dias que já passaram.
 - `dominio/`: o jogo em si, sem interface, navegador ou banco de dados.
