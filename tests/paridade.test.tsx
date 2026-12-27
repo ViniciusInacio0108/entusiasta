@@ -2,6 +2,7 @@
 import {
   act,
   cleanup,
+  createEvent,
   fireEvent,
   render,
   screen,
@@ -14,7 +15,7 @@ import { Compartilhamento } from "@/dominio/enums";
 import type { Servicos } from "@/dominio/portas";
 import { PROGRESSO_INICIAL, type Progresso } from "@/dominio/regras/progresso";
 import { Versao } from "@/lib/enums";
-import { CALENDARIO, carroDoDia, CARROS } from "./apoio";
+import { CALENDARIO, carroDoDia, CARROS, OUTROS_NOMES } from "./apoio";
 import { simularTela } from "./tela";
 
 const carro = carroDoDia(1);
@@ -105,7 +106,11 @@ beforeEach(() => {
   compartilhados = [];
   servicos = {
     carros: {
-      carregar: async () => ({ carros: CARROS, calendario: CALENDARIO }),
+      carregar: async () => ({
+        carros: CARROS,
+        calendario: CALENDARIO,
+        outrosNomes: OUTROS_NOMES,
+      }),
     },
     progresso: {
       carregar: async () => salvo,
@@ -182,6 +187,30 @@ describe.each(Object.values(Versao))("na versão de %s", (versao) => {
     expect(salvo.partida?.palpites).toEqual([errados[0]]);
   });
 
+  it("colore as letras de um carro que existe, mas nunca é a resposta", async () => {
+    await abrir(versao);
+    chutar("SENTRA");
+    expect(salvo.partida?.palpites).toEqual(["SENTRA"]);
+    expect(palpites().textContent).toContain("S, não tem.");
+    expect(dicasAbertas()).toHaveLength(2);
+  });
+
+  it("mostra a separação do nome composto sem contar como letra", async () => {
+    expect(carro.nome).toBe("Bel Air");
+    await abrir(versao);
+    expect(within(palpites()).getAllByText("espaço")).toHaveLength(5);
+
+    clicar("B");
+    const espaco = createEvent.keyDown(document.activeElement!, { key: " " });
+    fireEvent(document.activeElement!, espaco);
+    expect(espaco.defaultPrevented).toBe(true);
+    clicar("Apagar");
+
+    for (const tecla of "bel air") teclar(tecla);
+    teclar("Enter");
+    expect(salvo.partida?.palpites).toEqual(["BELAIR"]);
+  });
+
   it("libera década, país e marca, um por erro", async () => {
     await abrir(versao);
     const { carroceria, decada, pais, marca } = carro;
@@ -205,7 +234,7 @@ describe.each(Object.values(Versao))("na versão de %s", (versao) => {
     clicar("Ver garagem");
     expect(titulo()).toBe("Garagem");
     expect(screen.getByText("1 carro na coleção")).toBeDefined();
-    expect(screen.getByText(carro.letras)).toBeDefined();
+    expect(screen.getByText(carro.nome.toUpperCase())).toBeDefined();
   });
 
   it("no erro, revela o carro e deixa a garagem vazia", async () => {

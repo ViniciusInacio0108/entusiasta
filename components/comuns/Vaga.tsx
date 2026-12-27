@@ -1,4 +1,5 @@
 import { TipoDePlaca } from "@/dominio/enums";
+import { nomeNaPlaca } from "@/dominio/nome";
 import type { CarroNaGaragem } from "@/dominio/regras/garagem";
 import { DesenhoCarro } from "./DesenhoCarro";
 
@@ -44,7 +45,7 @@ export function Vaga({ carro, icone, placa, faixa }: CarroNaGaragem) {
           {faixa}
         </div>
         <div className={`leading-[27px] tracking-[.03em] ${fonte}`}>
-          {carro.letras}
+          {nomeNaPlaca(carro.nome)}
         </div>
       </div>
       <details className="text-sm leading-5 font-medium">

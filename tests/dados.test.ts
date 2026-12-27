@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import foraDoJogo from "@/dados/fora-do-jogo.json";
+import { letrasDoNome, separadoresDoNome } from "@/dominio/nome";
 import { CorApagada } from "@/lib/cores";
 import { corDoCarro, coresDoDesenho, desenhoDoCarro, DESENHOS_CATEGORIA, ICONES } from "@/lib/desenhos";
 import { DIA_INICIAL, numeroDoDia } from "@/dominio/dia";
@@ -9,6 +11,7 @@ import {
   carroPorId,
   CARROS,
   estaNaLista,
+  OUTROS_NOMES,
   totalDeCarros,
 } from "./apoio";
 
@@ -21,6 +24,34 @@ describe("dados", () => {
   it("não tem dois carros com o mesmo nome na placa", () => {
     expect(new Set(CARROS.map((carro) => carro.letras)).size).toBe(CARROS.length);
     for (const carro of CARROS) expect(carro.letras).toMatch(/^[A-Z0-9]{3,12}$/);
+  });
+
+  it("o que se digita é o nome sem espaço, hífen e acento", () => {
+    for (const { nome, letras } of CARROS) {
+      expect(letrasDoNome(nome)).toBe(letras);
+      expect(separadoresDoNome(nome)).toHaveLength(letras.length);
+    }
+  });
+
+  it("aceita muitos carros além dos que podem ser a resposta", () => {
+    const outros = OUTROS_NOMES.map(letrasDoNome);
+    expect(new Set([...outros, ...CARROS.map(({ letras }) => letras)]).size).toBe(
+      outros.length + CARROS.length,
+    );
+    for (const letras of outros) expect(letras).toMatch(/^[A-Z0-9]{3,12}$/);
+    for (const { nome } of foraDoJogo) {
+      expect(estaNaLista(letrasDoNome(nome))).toBe(true);
+    }
+  });
+
+  it("para cada tamanho de resposta, há pelo menos 50 palpites possíveis", () => {
+    const nomes = [...OUTROS_NOMES, ...CARROS.map(({ nome }) => nome)];
+    for (const tamanho of new Set(CARROS.map(({ letras }) => letras.length))) {
+      const possiveis = nomes.filter(
+        (nome) => letrasDoNome(nome).length === tamanho,
+      );
+      expect(possiveis.length).toBeGreaterThanOrEqual(50);
+    }
   });
 
   it("só usa categorias que existem no enum", () => {

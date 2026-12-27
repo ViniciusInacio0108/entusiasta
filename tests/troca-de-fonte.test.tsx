@@ -14,6 +14,7 @@ const ATRASO = 500;
 const carro: Carro = {
   ...carroPorId("uno")!,
   id: "carro-do-banco",
+  nome: "Banco",
   letras: "BANCO",
   dica: "Esta dica veio do banco.",
 };
@@ -28,7 +29,7 @@ function criarBackend() {
   const servicos = {
     carros: {
       carregar: vi.fn(() =>
-        responder(() => ({ carros: [carro], calendario: [carro.id] })),
+        responder(() => ({ carros: [carro], calendario: [carro.id], outrosNomes: [] })),
       ),
     },
     progresso: {

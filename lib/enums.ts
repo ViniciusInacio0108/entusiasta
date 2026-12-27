@@ -11,6 +11,7 @@ export enum NomeDoIcone {
 export enum Tecla {
   Apagar = "Backspace",
   Chutar = "Enter",
+  Espaco = " ",
 }
 
 export enum TamanhoDaPlaca {

@@ -123,6 +123,9 @@ export function useDesafio({
       if (estaEmOutroBotao(evento.target)) return;
       evento.preventDefault();
       if (!evento.repeat) chutar();
+    } else if (evento.key === Tecla.Espaco) {
+      // Quem digita "bel air" com espaço não rola a página nem repete a tecla.
+      if (podeJogar && !estaEmOutroBotao(evento.target)) evento.preventDefault();
     } else if (evento.key === Tecla.Apagar) {
       apagar();
     } else if (ehLetraOuNumero(evento.key)) {
