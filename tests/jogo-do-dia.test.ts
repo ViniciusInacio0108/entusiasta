@@ -60,7 +60,7 @@ describe("jogo do dia", () => {
     expect(recusarPalpite("KO", [], 5, catalogo)).toBe(PalpiteRecusado.Incompleto);
     expect(recusarPalpite("FUSCA", ["FUSCA"], 5, catalogo)).toBe(PalpiteRecusado.Repetido);
     expect(recusarPalpite("ZZZZZ", [], 5, catalogo)).toBe(PalpiteRecusado.ForaDaLista);
-    expect(recusarPalpite("KOMBI", ["FUSCA"], 5, catalogo)).toBeNull();
+    expect(recusarPalpite("MONZA", ["FUSCA"], 5, catalogo)).toBeNull();
   });
 
   it("digita e apaga dentro do tamanho do nome", () => {

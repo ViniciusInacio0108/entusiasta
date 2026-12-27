@@ -41,8 +41,8 @@ describe("carros", () => {
   });
 
   it("reconhece só nomes da lista", () => {
-    expect(estaNaLista("KOMBI")).toBe(true);
-    expect(estaNaLista("Kombi")).toBe(false);
+    expect(estaNaLista("FUSCA")).toBe(true);
+    expect(estaNaLista("Fusca")).toBe(false);
     expect(estaNaLista("ZZZZZ")).toBe(false);
     expect(totalDeCarros).toBe(CARROS.length);
   });

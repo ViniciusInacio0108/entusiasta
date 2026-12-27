@@ -8,7 +8,7 @@ import {
 } from "@/dominio/regras/resultado";
 import { CARROS, carroPorId, catalogo } from "./apoio";
 
-const kombi = carroPorId("kombi")!;
+const fusca = carroPorId("fusca")!;
 
 const progresso = (palpites: string[]): Progresso => ({
   ...PROGRESSO_INICIAL,
@@ -21,16 +21,16 @@ const progresso = (palpites: string[]): Progresso => ({
 describe("resultado", () => {
   it("mostra em qual chance acertou", () => {
     const titulo = (palpites: string[]) =>
-      montarResultado(progresso(palpites), 27, kombi, catalogo).titulo;
-    expect(titulo(["KOMBI"])).toBe("Acertou de primeira!");
-    expect(titulo(["MONZA", "KOMBI"])).toBe("Acertou na 2ª chance");
+      montarResultado(progresso(palpites), 27, fusca, catalogo).titulo;
+    expect(titulo(["FUSCA"])).toBe("Acertou de primeira!");
+    expect(titulo(["MONZA", "FUSCA"])).toBe("Acertou na 2ª chance");
     expect(titulo(Array(5).fill("MONZA"))).toBe("Não foi dessa vez");
   });
 
   it("compartilha sem revelar o carro", () => {
-    const resultado = montarResultado(progresso(["MONZA", "KOMBI"]), 27, kombi, catalogo);
+    const resultado = montarResultado(progresso(["MONZA", "FUSCA"]), 27, fusca, catalogo);
     expect(textoParaCompartilhar(resultado, "https://exemplo.com")).toBe(
-      "Entusiasta nº 27\nAcertei na 2ª de 5\n12 dias, recorde de 8 acertos\n\n🟨🟩⬛⬛⬛\n🟩🟩🟩🟩🟩\n\nhttps://exemplo.com",
+      "Entusiasta nº 27\nAcertei na 2ª de 5\n12 dias, recorde de 8 acertos\n\n⬛⬛⬛⬛🟩\n🟩🟩🟩🟩🟩\n\nhttps://exemplo.com",
     );
   });
 
@@ -38,7 +38,7 @@ describe("resultado", () => {
     const resultado = montarResultado(
       progresso(Array(5).fill("MONZA")),
       27,
-      kombi,
+      fusca,
       catalogo,
     );
     expect(resultado).toMatchObject({
