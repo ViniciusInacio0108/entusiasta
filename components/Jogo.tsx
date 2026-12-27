@@ -9,12 +9,17 @@ import { montarResultado } from "@/dominio/regras/resultado";
 import { useDados } from "@/hooks/useDados";
 import { useDesafio } from "@/hooks/useDesafio";
 import { useDia } from "@/hooks/useDia";
+import { useVersao } from "@/hooks/useVersao";
+import { Versao } from "@/lib/enums";
 import { Abertura } from "./Abertura";
-import { Cabecalho } from "./Cabecalho";
-import { ComoJogar } from "./ComoJogar";
-import { Garagem } from "./Garagem";
-import { JogoDoDia } from "./JogoDoDia";
-import { Resultado } from "./Resultado";
+import { celular } from "./celular";
+import { computador } from "./computador";
+import type { Paginas } from "./paginas";
+
+const VERSOES: Record<Versao, Paginas> = {
+  [Versao.Celular]: celular,
+  [Versao.Computador]: computador,
+};
 
 export function Jogo({ servicos }: { servicos: Servicos }) {
   const { catalogo, progresso, falhou, salvar, tentarDeNovo } =
@@ -61,13 +66,15 @@ function Desafio({
     catalogo,
   });
 
+  const { Moldura, ComoJogar, JogoDoDia, Resultado, Garagem } =
+    VERSOES[useVersao()];
+
   return (
-    <div className="flex min-h-dvh flex-col">
-      <Cabecalho tela={tela} aoNavegar={irPara} />
+    <Moldura tela={tela} aoNavegar={irPara}>
       {tela === Tela.ComoJogar && (
         <ComoJogar aoJogar={() => irPara(Tela.Jogo)} />
       )}
-      {tela === Tela.Jogo && <JogoDoDia {...desafio} />}
+      {tela === Tela.Jogo && <JogoDoDia {...desafio} aoNavegar={irPara} />}
       {tela === Tela.Resultado && (
         <Resultado
           carro={carro}
@@ -82,6 +89,6 @@ function Desafio({
           aoVoltar={() => irPara(Tela.Jogo)}
         />
       )}
-    </div>
+    </Moldura>
   );
 }

@@ -1,6 +1,7 @@
 import { Tela } from "@/dominio/enums";
 import { NomeDoIcone } from "@/lib/enums";
-import { Icone } from "./Icones";
+import { Icone } from "../comuns/Icones";
+import type { PropsDaMoldura } from "../paginas";
 
 const MENU = [
   {
@@ -23,28 +24,18 @@ const MENU = [
   },
 ];
 
-/** No computador aparece em todas as páginas. No celular, só na do jogo. */
+/** O menu no topo de todas as páginas. */
 export function Cabecalho({
   tela,
   aoNavegar,
-}: {
-  tela: Tela;
-  aoNavegar: (destino: Tela) => void;
-}) {
-  const noJogo = tela === Tela.Jogo;
+}: Pick<PropsDaMoldura, "tela" | "aoNavegar">) {
   // As outras páginas já têm um título próprio.
-  const Titulo = noJogo ? "h1" : "p";
+  const Titulo = tela === Tela.Jogo ? "h1" : "p";
 
   return (
-    <header
-      className={`flex h-12 shrink-0 items-center justify-between pr-1.5 pl-4 lg:h-[72px] lg:px-8 ${
-        noJogo ? "" : "max-lg:hidden"
-      }`}
-    >
-      <Titulo className="font-placa text-[26px] font-bold lg:text-[32px]">
-        Entusiasta
-      </Titulo>
-      <nav className="flex lg:gap-7">
+    <header className="flex h-[72px] shrink-0 items-center justify-between px-8">
+      <Titulo className="font-placa text-[32px] font-bold">Entusiasta</Titulo>
+      <nav className="flex gap-7">
         {MENU.map(({ destino, nome, icone, paginas }) => {
           const atual = paginas.includes(tela);
           return (
@@ -53,14 +44,14 @@ export function Cabecalho({
               type="button"
               aria-current={atual ? "page" : undefined}
               onClick={() => aoNavegar(destino)}
-              className={`flex h-11 min-w-11 items-center justify-center gap-2 font-placa text-xl font-bold lg:border-y-3 lg:border-t-transparent ${
+              className={`flex h-11 min-w-11 items-center justify-center gap-2 border-y-3 border-t-transparent font-placa text-xl font-bold ${
                 atual
-                  ? "lg:border-b-tinta"
-                  : "lg:border-b-transparent lg:hover:border-b-chumbo"
-              } ${icone ? "" : "max-lg:hidden"}`}
+                  ? "border-b-tinta"
+                  : "border-b-transparent hover:border-b-chumbo"
+              }`}
             >
               {icone && <Icone nome={icone} />}
-              <span className="max-lg:sr-only">{nome}</span>
+              {nome}
             </button>
           );
         })}

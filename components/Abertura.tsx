@@ -1,3 +1,7 @@
+/* eslint-disable no-restricted-syntax --
+   Já vem pronta no HTML, antes de o navegador dizer qual é a versão. Por isso é
+   a única tela que se adapta por CSS. */
+
 /** Aparece enquanto os dados carregam, ou quando não foi possível carregar. */
 export function Abertura({
   falhou,

@@ -30,23 +30,33 @@ const ESTILO_DO_ESTADO: Record<
 };
 
 /** Cada fonte vale para nomes de até tantas letras. A última vale para todos. */
+type Fonte = { ate: number; classe: string };
+
+const FONTES_DO_JOGO: Fonte[] = [
+  { ate: 8, classe: "text-[clamp(20px,7dvh-25px,42px)]" },
+  { ate: Infinity, classe: "text-[clamp(20px,7dvh-27px,32px)]" },
+];
+
 const ESTILO_DO_TAMANHO: Record<
   TamanhoDaPlaca,
   {
     larguraDaLetra: number;
     altura: string;
     faixa: string;
-    fontes: { ate: number; classe: string }[];
+    fontes: Fonte[];
   }
 > = {
+  [TamanhoDaPlaca.Compacta]: {
+    larguraDaLetra: 60,
+    altura: "h-[clamp(22px,8dvh-30px,46px)]",
+    faixa: "h-[15px] text-[11px] leading-[15px]",
+    fontes: FONTES_DO_JOGO,
+  },
   [TamanhoDaPlaca.Normal]: {
     larguraDaLetra: 60,
-    altura: "h-[clamp(22px,8dvh-30px,46px)] lg:h-[46px]",
+    altura: "h-[46px]",
     faixa: "h-[15px] text-[11px] leading-[15px]",
-    fontes: [
-      { ate: 8, classe: "text-[clamp(20px,7dvh-25px,42px)]" },
-      { ate: Infinity, classe: "text-[clamp(20px,7dvh-27px,32px)]" },
-    ],
+    fontes: FONTES_DO_JOGO,
   },
   [TamanhoDaPlaca.Grande]: {
     larguraDaLetra: 64,

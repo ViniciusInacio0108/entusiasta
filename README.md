@@ -40,6 +40,11 @@ Depois, abra http://localhost:3000.
 - `externo/`: atende às portas. Hoje lê os arquivos JSON e guarda o progresso no
   navegador.
 - `components/`: a interface. Recebe os dados prontos e só desenha.
+  - `celular/` e `computador/`: as páginas de cada versão.
+  - `comuns/`: as peças que as duas usam, como a placa e o teclado.
+  - `paginas.ts`: o que toda versão precisa ter.
+  - `Jogo.tsx`: escolhe a página e a versão. A de computador vale a partir de
+    1024 px de largura.
 - `hooks/`: carregam os dados e ligam as regras ao que a pessoa digita e toca.
 - `lib/`: apoio da interface, com os desenhos (`desenhos.ts`), as cores deles
   (`cores.ts`) e os enums visuais. As cores das telas têm nome no `@theme` de
