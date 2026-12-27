@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { carroDoDia, CARROS } from "@/lib/carros";
-import { EstadoDaPlaca, PalpiteRecusado, Situacao, Tela } from "@/lib/enums";
+import {
+  EstadoDaPlaca,
+  PalpiteRecusado,
+  Situacao,
+  Tela,
+} from "@/dominio/enums";
 import {
   apagarLetra,
   avisoDoPalpite,
@@ -9,9 +13,9 @@ import {
   montarJogoDoDia,
   recusarPalpite,
   telaAtual,
-} from "@/regras/jogo-do-dia";
-import { PROGRESSO_INICIAL, registrarPalpite } from "@/regras/progresso";
-import { acertar } from "./apoio";
+} from "@/dominio/regras/jogo-do-dia";
+import { PROGRESSO_INICIAL } from "@/dominio/regras/progresso";
+import { acertar, carroDoDia, CARROS, catalogo, chutar } from "./apoio";
 
 const carro = carroDoDia(1);
 const outro = CARROS.find(
@@ -30,7 +34,7 @@ describe("jogo do dia", () => {
   });
 
   it("libera uma dica e passa para a próxima linha depois de um erro", () => {
-    const p = registrarPalpite(PROGRESSO_INICIAL, 1, outro.letras);
+    const p = chutar(PROGRESSO_INICIAL, 1, outro.letras);
     const { linhas, dicas } = montarJogoDoDia(p, 1, carro, "");
     expect(linhas[0].marcas).toHaveLength(carro.letras.length);
     expect(linhas[1].atual).toBe(true);
@@ -45,10 +49,10 @@ describe("jogo do dia", () => {
   });
 
   it("recusa palpites que não valem", () => {
-    expect(recusarPalpite("KO", [], 5)).toBe(PalpiteRecusado.Incompleto);
-    expect(recusarPalpite("FUSCA", ["FUSCA"], 5)).toBe(PalpiteRecusado.Repetido);
-    expect(recusarPalpite("ZZZZZ", [], 5)).toBe(PalpiteRecusado.ForaDaLista);
-    expect(recusarPalpite("KOMBI", ["FUSCA"], 5)).toBeNull();
+    expect(recusarPalpite("KO", [], 5, catalogo)).toBe(PalpiteRecusado.Incompleto);
+    expect(recusarPalpite("FUSCA", ["FUSCA"], 5, catalogo)).toBe(PalpiteRecusado.Repetido);
+    expect(recusarPalpite("ZZZZZ", [], 5, catalogo)).toBe(PalpiteRecusado.ForaDaLista);
+    expect(recusarPalpite("KOMBI", ["FUSCA"], 5, catalogo)).toBeNull();
   });
 
   it("digita e apaga dentro do tamanho do nome", () => {

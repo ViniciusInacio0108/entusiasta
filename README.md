@@ -29,17 +29,34 @@ Depois, abra http://localhost:3000.
   "Carros do jogo de letras".
 - `dados/calendario.json`: a ordem dos carros. **Coloque carros novos no fim**,
   para não mudar os dias que já passaram.
-- `regras/`: as regras de negócio, sem nada de interface. Cada página tem o seu
-  arquivo: `como-jogar.ts`, `jogo-do-dia.ts`, `resultado.ts` e `garagem.ts`. O que
-  elas têm em comum fica em `partida.ts` e `progresso.ts`.
+- `dominio/`: o jogo em si, sem interface, navegador ou banco de dados.
+  - `regras/`: as regras de negócio. Cada página tem o seu arquivo:
+    `como-jogar.ts`, `jogo-do-dia.ts`, `resultado.ts` e `garagem.ts`. O que elas
+    têm em comum fica em `partida.ts` e `progresso.ts`.
+  - `portas.ts`: o que o jogo precisa de fora, como carregar os carros e salvar
+    o progresso.
+  - `enums.ts`: os enums do jogo.
+  - `dia.ts`: `DIA_INICIAL` é a data do desafio nº 1. Ajuste no lançamento.
+- `externo/`: atende às portas. Hoje lê os arquivos JSON e guarda o progresso no
+  navegador.
 - `components/`: a interface. Recebe os dados prontos e só desenha.
-- `hooks/useDesafio.ts`: liga as regras ao que a pessoa digita e toca.
-- `lib/enums.ts`: todos os enums.
-- `lib/cores.ts`: as cores dos desenhos. As cores da interface têm nome no
-  `@theme` de `app/globals.css`. O lint recusa cor ou comparação com texto solto.
-- `lib/dia.ts`: `DIA_INICIAL` é a data do desafio nº 1. Ajuste no lançamento.
-- `lib/desenhos.ts`: um desenho por categoria e os 20 ícones personalizados.
+- `hooks/`: carregam os dados e ligam as regras ao que a pessoa digita e toca.
+- `lib/`: apoio da interface, com os desenhos (`desenhos.ts`), as cores deles
+  (`cores.ts`) e os enums visuais. As cores das telas têm nome no `@theme` de
+  `app/globals.css`.
 - `tests/`: os testes.
+
+O lint recusa cor ou comparação com texto solto, e também que o domínio ou a
+interface importem algo de `externo/` ou `dados/`.
+
+## Trocar a fonte de dados
+
+1. Crie em `externo/` um arquivo que atenda a `FonteDeCarros` ou a
+   `RepositorioDeProgresso`, de `dominio/portas.ts`.
+2. Troque a linha correspondente em `externo/index.ts`.
+
+`tests/troca-de-fonte.test.tsx` joga uma partida inteira com um backend de
+mentira e serve de exemplo.
 
 ## Regras
 

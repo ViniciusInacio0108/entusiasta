@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, renderHook } from "@testing-library/react";
+import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useDesafio } from "@/hooks/useDesafio";
-import { salvarProgresso, useProgresso } from "@/lib/armazenamento";
-import { carroDoDia, CARROS } from "@/lib/carros";
-import { Situacao, Tela } from "@/lib/enums";
-import { PROGRESSO_INICIAL } from "@/regras/progresso";
+import { Situacao, Tela } from "@/dominio/enums";
+import { PROGRESSO_INICIAL } from "@/dominio/regras/progresso";
+import { carroDoDia, CARROS, catalogo } from "./apoio";
 
 const DIA = 1;
 const carro = carroDoDia(DIA);
@@ -13,10 +13,14 @@ const [errado] = CARROS.filter(
   ({ id, letras }) => id !== carro.id && letras.length === carro.letras.length,
 );
 
-function abrir() {
-  const { result } = renderHook(() =>
-    useDesafio(useProgresso()!, DIA, carro),
-  );
+const salvar = vi.fn();
+
+function abrir(inicial = { ...PROGRESSO_INICIAL, viuComoJogar: true }) {
+  const { result } = renderHook(() => {
+    const [progresso, setProgresso] = useState(inicial);
+    salvar.mockImplementation(setProgresso);
+    return useDesafio({ progresso, salvar, dia: DIA, carro, catalogo });
+  });
   return result;
 }
 
@@ -29,19 +33,17 @@ const chutar = (nome: string) => teclar(...nome.toLowerCase(), "Enter");
 beforeEach(() => {
   vi.useFakeTimers();
   window.scrollTo = vi.fn();
-  salvarProgresso({ ...PROGRESSO_INICIAL, viuComoJogar: true });
 });
 
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
-  localStorage.clear();
+  salvar.mockReset();
 });
 
 describe("useDesafio", () => {
   it("na primeira visita, explica o jogo antes de começar", () => {
-    salvarProgresso(PROGRESSO_INICIAL);
-    const desafio = abrir();
+    const desafio = abrir(PROGRESSO_INICIAL);
     expect(desafio.current.tela).toBe(Tela.ComoJogar);
 
     teclar("a");
@@ -73,15 +75,18 @@ describe("useDesafio", () => {
     expect(desafio.current.aviso).toBeNull();
   });
 
-  it("salva o palpite no navegador e passa para a próxima chance", () => {
+  it("salva o palpite e passa para a próxima chance", () => {
     const desafio = abrir();
     chutar(errado.letras);
     expect(desafio.current.jogo.linhas[1]).toMatchObject({
       atual: true,
       letras: "",
     });
-    const salvo = JSON.parse(localStorage.getItem("entusiasta:progresso")!);
-    expect(salvo.partida).toEqual({ dia: DIA, palpites: [errado.letras] });
+    expect(salvar).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        partida: { dia: DIA, palpites: [errado.letras] },
+      }),
+    );
   });
 
   it("mostra as cores antes de abrir o resultado", () => {

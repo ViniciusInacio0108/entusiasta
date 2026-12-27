@@ -1,9 +1,10 @@
-import { NomeDoIcone, TipoDePlaca } from "@/lib/enums";
+import { TipoDePlaca } from "@/dominio/enums";
+import { NomeDoIcone } from "@/lib/enums";
 import type {
   CarroNaGaragem,
   Carteira as DadosDaCarteira,
   montarGaragem,
-} from "@/regras/garagem";
+} from "@/dominio/regras/garagem";
 import { DesenhoCarro } from "./DesenhoCarro";
 import { Icone } from "./Icones";
 

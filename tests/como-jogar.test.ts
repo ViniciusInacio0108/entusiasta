@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { Marca } from "@/lib/enums";
-import { EXEMPLOS, marcarComoVisto } from "@/regras/como-jogar";
-import { PROGRESSO_INICIAL } from "@/regras/progresso";
+import { Marca } from "@/dominio/enums";
+import { EXEMPLOS, marcarComoVisto } from "@/dominio/regras/como-jogar";
+import { PROGRESSO_INICIAL } from "@/dominio/regras/progresso";
 
 describe("como jogar", () => {
   it("explica cada marca uma vez, na letra colorida", () => {

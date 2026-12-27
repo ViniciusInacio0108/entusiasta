@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import type { Carro } from "@/lib/carros";
-import { compartilhar } from "@/lib/compartilhar";
-import { Marca, NomeDoIcone, TamanhoDaPlaca } from "@/lib/enums";
+import type { Carro } from "@/dominio/carro";
+import { Marca } from "@/dominio/enums";
+import { NomeDoIcone, TamanhoDaPlaca } from "@/lib/enums";
+import type { Servicos } from "@/dominio/portas";
 import {
   AVISO_DO_COMPARTILHAMENTO,
   textoParaCompartilhar,
   type ResultadoDoDia,
-} from "@/regras/resultado";
+} from "@/dominio/regras/resultado";
 import { DesenhoCarro } from "./DesenhoCarro";
 import { Icone } from "./Icones";
 import { Placa } from "./Placa";
@@ -17,10 +18,12 @@ import { Sequencias } from "./Sequencias";
 export function Resultado({
   carro,
   resultado,
+  compartilhar,
   aoVerGaragem,
 }: {
   carro: Carro;
   resultado: ResultadoDoDia;
+  compartilhar: Servicos["compartilhar"];
   aoVerGaragem: () => void;
 }) {
   const [aviso, setAviso] = useState<string | null>(null);

@@ -1,5 +1,5 @@
-import type { Carro } from "@/lib/carros";
-import { Marca, Situacao, TipoDeDica } from "@/lib/enums";
+import type { Carro } from "../carro";
+import { Marca, Situacao, TipoDeDica } from "../enums";
 
 export const CHANCES = 5;
 

@@ -1,4 +1,9 @@
-import { Compartilhamento, ErroDoNavegador } from "./enums";
+import { Compartilhamento } from "@/dominio/enums";
+
+/** Erros do navegador que tratamos. Os valores são os de DOMException.name. */
+enum ErroDoNavegador {
+  Cancelado = "AbortError",
+}
 
 /** No celular abre o menu de compartilhar. No computador copia o texto. */
 export async function compartilhar(texto: string): Promise<Compartilhamento> {

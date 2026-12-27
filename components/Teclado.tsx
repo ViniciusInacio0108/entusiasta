@@ -1,4 +1,5 @@
-import { Marca, NomeDoIcone } from "@/lib/enums";
+import { Marca } from "@/dominio/enums";
+import { NomeDoIcone } from "@/lib/enums";
 import { Icone } from "./Icones";
 
 const LINHAS = ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];

@@ -1,4 +1,5 @@
-import { EstadoDaPlaca, Marca, TamanhoDaPlaca } from "@/lib/enums";
+import { EstadoDaPlaca, Marca } from "@/dominio/enums";
+import { TamanhoDaPlaca } from "@/lib/enums";
 
 const CORES: Record<Marca, string> = {
   [Marca.Certa]: "bg-verde text-white",

@@ -1,7 +1,7 @@
-import { carroPorId, TOTAL_DE_CARROS, type Carro } from "@/lib/carros";
-import { ehIcone } from "@/lib/desenhos";
-import { Categoria, Conquista, Nivel, TipoDePlaca } from "@/lib/enums";
-import { plural } from "@/lib/plural";
+import type { Carro } from "../carro";
+import type { Catalogo } from "../catalogo";
+import { Categoria, Conquista, Nivel, TipoDePlaca } from "../enums";
+import { plural } from "../plural";
 import { diasSeguidosAte, type Progresso } from "./progresso";
 
 const NOME_DA_CATEGORIA: Record<Categoria, string> = {
@@ -86,23 +86,31 @@ export type CarroNaGaragem = {
   faixa: string;
 };
 
+/** Carros ganhos, do mais novo para o mais antigo. Pula os que saíram da lista. */
+export function carrosGanhos(progresso: Progresso, catalogo: Catalogo): Carro[] {
+  return progresso.garagem.flatMap(({ id }) => catalogo.carroPorId(id) ?? []);
+}
+
 /** Tudo o que a página da garagem mostra. */
-export function montarGaragem(progresso: Progresso, dia: number) {
-  const carros = progresso.garagem.flatMap(({ id }) => carroPorId(id) ?? []);
+export function montarGaragem(
+  progresso: Progresso,
+  dia: number,
+  catalogo: Catalogo,
+) {
+  const carros = carrosGanhos(progresso, catalogo);
 
   return {
     carteira: montarCarteira(progresso, dia, carros),
     titulo: `${carros.length} ${plural(carros.length, "carro", "carros")} na coleção`,
-    totalDeCarros: TOTAL_DE_CARROS,
-    carros: carros.map((carro): CarroNaGaragem => {
-      const icone = ehIcone(carro);
-      return {
+    totalDeCarros: catalogo.totalDeCarros,
+    carros: carros.map(
+      (carro): CarroNaGaragem => ({
         carro,
-        icone,
+        icone: carro.icone,
         placa: carro.classico ? TipoDePlaca.Colecao : TipoDePlaca.Comum,
-        faixa: icone ? "Ícone" : NOME_DA_CATEGORIA[carro.categoria],
-      };
-    }),
+        faixa: carro.icone ? "Ícone" : NOME_DA_CATEGORIA[carro.categoria],
+      }),
+    ),
     conquistas: conquistas(progresso),
   };
 }

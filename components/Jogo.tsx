@@ -1,38 +1,64 @@
 "use client";
 
+import type { Catalogo } from "@/dominio/catalogo";
+import { Tela } from "@/dominio/enums";
+import type { Servicos } from "@/dominio/portas";
+import { montarGaragem } from "@/dominio/regras/garagem";
+import type { Progresso } from "@/dominio/regras/progresso";
+import { montarResultado } from "@/dominio/regras/resultado";
+import { useDados } from "@/hooks/useDados";
 import { useDesafio } from "@/hooks/useDesafio";
-import { useDia, useProgresso } from "@/lib/armazenamento";
-import { carroDoDia } from "@/lib/carros";
-import { Tela } from "@/lib/enums";
-import { montarGaragem } from "@/regras/garagem";
-import type { Progresso } from "@/regras/progresso";
-import { montarResultado } from "@/regras/resultado";
+import { useDia } from "@/hooks/useDia";
+import { Abertura } from "./Abertura";
 import { ComoJogar } from "./ComoJogar";
 import { Garagem } from "./Garagem";
 import { JogoDoDia } from "./JogoDoDia";
 import { Resultado } from "./Resultado";
 
-export function Jogo() {
-  const progresso = useProgresso();
+export function Jogo({ servicos }: { servicos: Servicos }) {
+  const { catalogo, progresso, falhou, salvar, tentarDeNovo } =
+    useDados(servicos);
   const dia = useDia();
 
-  if (!progresso || dia === null) {
-    return (
-      <main className="mx-auto max-w-[480px] px-4 py-3">
-        <h1 className="font-placa text-[26px] font-bold">Entusiasta</h1>
-        <p className="font-medium">Um carro por dia, uma dica e 5 chances.</p>
-      </main>
-    );
+  if (!catalogo || !progresso || dia === null) {
+    return <Abertura falhou={falhou} aoTentarDeNovo={tentarDeNovo} />;
   }
 
   // A chave zera o que estava sendo digitado quando o dia vira.
-  return <Desafio key={dia} progresso={progresso} dia={dia} />;
+  return (
+    <Desafio
+      key={dia}
+      progresso={progresso}
+      salvar={salvar}
+      dia={dia}
+      catalogo={catalogo}
+      compartilhar={servicos.compartilhar}
+    />
+  );
 }
 
 /** Escolhe a página e entrega a ela os dados já prontos. */
-function Desafio({ progresso, dia }: { progresso: Progresso; dia: number }) {
-  const carro = carroDoDia(dia);
-  const { tela, irPara, ...desafio } = useDesafio(progresso, dia, carro);
+function Desafio({
+  progresso,
+  salvar,
+  dia,
+  catalogo,
+  compartilhar,
+}: {
+  progresso: Progresso;
+  salvar: (progresso: Progresso) => void;
+  dia: number;
+  catalogo: Catalogo;
+  compartilhar: Servicos["compartilhar"];
+}) {
+  const carro = catalogo.carroDoDia(dia);
+  const { tela, irPara, ...desafio } = useDesafio({
+    progresso,
+    salvar,
+    dia,
+    carro,
+    catalogo,
+  });
 
   switch (tela) {
     case Tela.ComoJogar:
@@ -40,7 +66,7 @@ function Desafio({ progresso, dia }: { progresso: Progresso; dia: number }) {
     case Tela.Garagem:
       return (
         <Garagem
-          garagem={montarGaragem(progresso, dia)}
+          garagem={montarGaragem(progresso, dia, catalogo)}
           aoVoltar={() => irPara(Tela.Jogo)}
         />
       );
@@ -48,7 +74,8 @@ function Desafio({ progresso, dia }: { progresso: Progresso; dia: number }) {
       return (
         <Resultado
           carro={carro}
-          resultado={montarResultado(progresso, dia, carro)}
+          resultado={montarResultado(progresso, dia, carro, catalogo)}
+          compartilhar={compartilhar}
           aoVerGaragem={() => irPara(Tela.Garagem)}
         />
       );

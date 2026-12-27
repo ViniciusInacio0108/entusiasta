@@ -1,5 +1,6 @@
-import { NomeDoIcone, Tela } from "@/lib/enums";
-import type { JogoDoDia as DadosDoJogo } from "@/regras/jogo-do-dia";
+import { Tela } from "@/dominio/enums";
+import { NomeDoIcone } from "@/lib/enums";
+import type { JogoDoDia as DadosDoJogo } from "@/dominio/regras/jogo-do-dia";
 import { Dicas } from "./Dicas";
 import { Icone } from "./Icones";
 import { Placa } from "./Placa";

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { CARROS } from "@/lib/carros";
-import { Conquista, Nivel, TipoDePlaca } from "@/lib/enums";
-import { montarGaragem, nivelDaCarteira } from "@/regras/garagem";
-import { PROGRESSO_INICIAL, type Progresso } from "@/regras/progresso";
+import { Conquista, Nivel, TipoDePlaca } from "@/dominio/enums";
+import { montarGaragem, nivelDaCarteira } from "@/dominio/regras/garagem";
+import { PROGRESSO_INICIAL, type Progresso } from "@/dominio/regras/progresso";
+import { CARROS, catalogo } from "./apoio";
 
 const com = (dados: Partial<Progresso>) =>
-  montarGaragem({ ...PROGRESSO_INICIAL, ...dados }, 1);
+  montarGaragem({ ...PROGRESSO_INICIAL, ...dados }, 1, catalogo);
 
 describe("garagem", () => {
   it("sobe de nível conforme os carros", () => {
@@ -86,6 +86,17 @@ describe("garagem", () => {
       avanco: 100,
       mensagem: "Você chegou ao nível máximo",
     });
+  });
+
+  it("pula um carro que saiu da lista", () => {
+    const { carros, titulo } = com({
+      garagem: [
+        { id: "nao-existe", dia: 2, tentativa: 1 },
+        { id: "uno", dia: 1, tentativa: 2 },
+      ],
+    });
+    expect(carros.map(({ carro }) => carro.id)).toEqual(["uno"]);
+    expect(titulo).toBe("1 carro na coleção");
   });
 
   it("avisa quando o estepe já foi usado", () => {

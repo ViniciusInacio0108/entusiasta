@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useEffectEvent, useState } from "react";
-import { salvarProgresso } from "@/lib/armazenamento";
-import type { Carro } from "@/lib/carros";
-import { Situacao, Tecla, Tela } from "@/lib/enums";
-import { marcarComoVisto } from "@/regras/como-jogar";
+import type { Carro } from "@/dominio/carro";
+import type { Catalogo } from "@/dominio/catalogo";
+import { Situacao, Tela } from "@/dominio/enums";
+import { Tecla } from "@/lib/enums";
+import { marcarComoVisto } from "@/dominio/regras/como-jogar";
 import {
   apagarLetra,
   avisoDoPalpite,
@@ -13,13 +14,13 @@ import {
   montarJogoDoDia,
   recusarPalpite,
   telaAtual,
-} from "@/regras/jogo-do-dia";
-import { situacaoDaPartida } from "@/regras/partida";
+} from "@/dominio/regras/jogo-do-dia";
+import { situacaoDaPartida } from "@/dominio/regras/partida";
 import {
   palpitesDoDia,
   registrarPalpite,
   type Progresso,
-} from "@/regras/progresso";
+} from "@/dominio/regras/progresso";
 
 /** Tempo para ver as cores do último palpite antes do resultado. */
 const ESPERA_DO_RESULTADO = 1800;
@@ -31,7 +32,19 @@ function estaEmOutroBotao(alvo: EventTarget | null): boolean {
 }
 
 /** Liga as regras ao que a pessoa faz na tela: digitar, chutar e navegar. */
-export function useDesafio(progresso: Progresso, dia: number, carro: Carro) {
+export function useDesafio({
+  progresso,
+  salvar,
+  dia,
+  carro,
+  catalogo,
+}: {
+  progresso: Progresso;
+  salvar: (progresso: Progresso) => void;
+  dia: number;
+  carro: Carro;
+  catalogo: Catalogo;
+}) {
   const [escolhida, setEscolhida] = useState(Tela.Jogo);
   const [digitado, setDigitado] = useState("");
   const [aviso, setAviso] = useState<{ texto: string; vez: number } | null>(
@@ -75,16 +88,16 @@ export function useDesafio(progresso: Progresso, dia: number, carro: Carro) {
     if (!podeJogar) return;
 
     const palpites = palpitesDoDia(progresso, dia);
-    const motivo = recusarPalpite(digitado, palpites, jogo.tamanho);
+    const motivo = recusarPalpite(digitado, palpites, jogo.tamanho, catalogo);
     if (motivo) {
       const texto = avisoDoPalpite(motivo, jogo.tamanho);
       setAviso((anterior) => ({ texto, vez: (anterior?.vez ?? 0) + 1 }));
       return;
     }
 
-    const novo = registrarPalpite(progresso, dia, digitado);
+    const novo = registrarPalpite(progresso, dia, carro, digitado);
     const situacao = situacaoDaPartida(palpitesDoDia(novo, dia), carro.letras);
-    salvarProgresso(novo);
+    salvar(novo);
     setDigitado("");
     setAviso(null);
     setChutouAgora(true);
@@ -92,7 +105,7 @@ export function useDesafio(progresso: Progresso, dia: number, carro: Carro) {
   }
 
   function irPara(destino: Tela) {
-    if (tela === Tela.ComoJogar) salvarProgresso(marcarComoVisto(progresso));
+    if (tela === Tela.ComoJogar) salvar(marcarComoVisto(progresso));
     setChutouAgora(false);
     setEscolhida(destino);
   }

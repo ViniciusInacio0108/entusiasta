@@ -1,4 +1,4 @@
-import { EXEMPLOS } from "@/regras/como-jogar";
+import { EXEMPLOS } from "@/dominio/regras/como-jogar";
 import { Placa } from "./Placa";
 
 export function ComoJogar({ aoJogar }: { aoJogar: () => void }) {

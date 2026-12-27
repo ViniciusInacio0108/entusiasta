@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { CARROS } from "@/lib/carros";
-import { Marca, Situacao, TipoDeDica } from "@/lib/enums";
+import { Marca, Situacao, TipoDeDica } from "@/dominio/enums";
 import {
   avaliar,
   dicasDoCarro,
   marcasDoTeclado,
   situacaoDaPartida,
-} from "@/regras/partida";
+} from "@/dominio/regras/partida";
+import { CARROS } from "./apoio";
 
 const cores = (palpite: string, resposta: string) =>
   avaliar(palpite, resposta)

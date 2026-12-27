@@ -6,7 +6,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
-    files: ["app/**", "components/**", "hooks/**", "lib/**", "regras/**"],
+    files: ["app/**", "components/**", "hooks/**", "lib/**", "dominio/**", "externo/**"],
     ignores: ["lib/cores.ts"],
     rules: {
       "no-restricted-syntax": [
@@ -23,6 +23,49 @@ const eslintConfig = defineConfig([
             "Dê um nome à cor em lib/cores.ts ou no @theme de app/globals.css.",
         },
       ],
+    },
+  },
+  {
+    // O domínio não conhece nada de fora dele.
+    files: ["dominio/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "^(?!\\.{1,2}/)|/(app|components|dados|externo|hooks|lib)/",
+              message: "O domínio só importa arquivos do próprio domínio.",
+            },
+          ],
+        },
+      ],
+      "no-restricted-globals": [
+        "error",
+        "window",
+        "document",
+        "navigator",
+        "localStorage",
+        "fetch",
+      ],
+    },
+  },
+  {
+    // A interface recebe os serviços prontos, sem saber de onde vêm.
+    files: ["components/**", "hooks/**", "lib/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              regex: "(^|/)(externo|dados)(/|$)",
+              message: "Use os serviços de dominio/portas.ts.",
+            },
+          ],
+        },
+      ],
+      "no-restricted-globals": ["error", "localStorage", "fetch"],
     },
   },
   // Override default ignores of eslint-config-next.

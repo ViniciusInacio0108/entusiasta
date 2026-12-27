@@ -1,7 +1,7 @@
-import type { Carro } from "@/lib/carros";
+import type { Carro } from "@/dominio/carro";
 import { CorDaPeca } from "@/lib/cores";
 import { coresDoDesenho, desenhoDoCarro } from "@/lib/desenhos";
-import { EstadoDoDesenho } from "@/lib/enums";
+import { EstadoDoDesenho } from "@/dominio/enums";
 
 const CHAO = 80.5;
 

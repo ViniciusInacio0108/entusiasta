@@ -1,5 +1,5 @@
 import { NomeDoIcone } from "@/lib/enums";
-import type { Dica } from "@/regras/partida";
+import type { Dica } from "@/dominio/regras/partida";
 import { Icone } from "./Icones";
 
 export function Dicas({ dicas }: { dicas: Dica[] }) {

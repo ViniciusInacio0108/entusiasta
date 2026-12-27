@@ -1,5 +1,12 @@
-import { estaNaLista, type Carro } from "@/lib/carros";
-import { EstadoDaPlaca, Marca, PalpiteRecusado, Situacao, Tela } from "@/lib/enums";
+import type { Carro } from "../carro";
+import type { Catalogo } from "../catalogo";
+import {
+  EstadoDaPlaca,
+  Marca,
+  PalpiteRecusado,
+  Situacao,
+  Tela,
+} from "../enums";
 import {
   avaliar,
   CHANCES,
@@ -76,10 +83,11 @@ export function recusarPalpite(
   digitado: string,
   palpites: string[],
   tamanho: number,
+  catalogo: Catalogo,
 ): PalpiteRecusado | null {
   if (digitado.length < tamanho) return PalpiteRecusado.Incompleto;
   if (palpites.includes(digitado)) return PalpiteRecusado.Repetido;
-  if (!estaNaLista(digitado)) return PalpiteRecusado.ForaDaLista;
+  if (!catalogo.estaNaLista(digitado)) return PalpiteRecusado.ForaDaLista;
   return null;
 }
 

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { compartilhar } from "@/lib/compartilhar";
-import { Compartilhamento } from "@/lib/enums";
+import { compartilhar } from "@/externo/compartilhar";
+import { Compartilhamento } from "@/dominio/enums";
 
 function navegador({
   celular,

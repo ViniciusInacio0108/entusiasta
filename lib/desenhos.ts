@@ -1,6 +1,6 @@
-import type { Carro } from "./carros";
+import type { Carro } from "@/dominio/carro";
 import { CorApagada, CorDaPeca, Pintura } from "./cores";
-import { Categoria, EstadoDoDesenho } from "./enums";
+import { Categoria, EstadoDoDesenho } from "@/dominio/enums";
 
 /** Silhueta de perfil, com a frente para a esquerda, em uma área de 200 x 90. */
 export type Desenho = {
@@ -236,7 +236,9 @@ export const DESENHOS_CATEGORIA: Record<Categoria, Desenho> = {
 };
 
 /** Carros famosos, com desenho e cor próprios. A chave é o id do carro. */
-export const ICONES: Record<string, Desenho & { cor: Pintura }> = {
+export const ICONES: Partial<
+  Record<string, Desenho & { cor: Pintura }>
+> = {
   "fusca": {
     "cor": Pintura.AzulClaro,
     "corpo": "M16 64 Q17 47 34 43 Q50 40 66 40 Q78 14 106 14 Q140 15 158 40 Q180 45 183 64 Q183 69 176 69 L24 69 Q16 69 16 64 Z",
@@ -693,10 +695,6 @@ export const ICONES: Record<string, Desenho & { cor: Pintura }> = {
   }
 };
 
-export function ehIcone(carro: Carro): boolean {
-  return carro.id in ICONES;
-}
-
 /** Cores dos carros que não são ícones, para a garagem não ficar repetida. */
 const CORES = [
   Pintura.Laranja,
@@ -711,7 +709,8 @@ const CORES = [
 
 /** Ícones têm cor própria. Os outros ganham sempre a mesma cor, pelo id. */
 export function corDoCarro(carro: Carro): Pintura {
-  if (ehIcone(carro)) return ICONES[carro.id].cor;
+  const icone = ICONES[carro.id];
+  if (icone) return icone.cor;
   let soma = 0;
   for (const letra of carro.id) soma = (soma * 31 + letra.charCodeAt(0)) % 9973;
   return CORES[soma % CORES.length];

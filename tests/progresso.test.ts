@@ -1,14 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { carroDoDia, TOTAL_DE_CARROS } from "@/lib/carros";
 import {
   diasSeguidosAte,
-  lerProgresso,
+  validarProgresso,
   MAXIMO_DE_ESTEPES,
   palpitesDoDia,
   PROGRESSO_INICIAL,
-  registrarPalpite,
-} from "@/regras/progresso";
-import { acertar, errar } from "./apoio";
+} from "@/dominio/regras/progresso";
+import { acertar, carroDoDia, chutar, errar, totalDeCarros } from "./apoio";
 
 describe("progresso", () => {
   it("conta dias, acertos e garagem", () => {
@@ -56,13 +54,13 @@ describe("progresso", () => {
 
   it("recupera o que foi salvo e ignora dados estragados", () => {
     const p = acertar(PROGRESSO_INICIAL, 1);
-    expect(lerProgresso(JSON.stringify(p))).toEqual(p);
-    expect(lerProgresso("{quebrado")).toEqual(PROGRESSO_INICIAL);
-    expect(lerProgresso('{"versao":1,"garagem":[null,{"id":"x"}]}').garagem).toEqual([]);
+    expect(validarProgresso(JSON.parse(JSON.stringify(p)))).toEqual(p);
+    const garagem = [null, { id: "uno" }, { id: 7, dia: 1, tentativa: 1 }];
+    expect(validarProgresso({ versao: 1, garagem }).garagem).toEqual([]);
   });
 
   it("guarda os palpites sem mexer nas sequências durante a partida", () => {
-    const p = registrarPalpite(PROGRESSO_INICIAL, 1, "XXX");
+    const p = chutar(PROGRESSO_INICIAL, 1, "XXX");
     expect(palpitesDoDia(p, 1)).toEqual(["XXX"]);
     expect(p).toMatchObject({ ultimoDia: null, diasSeguidos: 0 });
   });
@@ -78,12 +76,12 @@ describe("progresso", () => {
   });
 
   it("guarda em qual tentativa o carro foi ganho", () => {
-    const p = acertar(registrarPalpite(PROGRESSO_INICIAL, 1, "XXX"), 1);
+    const p = acertar(chutar(PROGRESSO_INICIAL, 1, "XXX"), 1);
     expect(p.garagem).toEqual([{ id: carroDoDia(1).id, dia: 1, tentativa: 2 }]);
   });
 
   it("não repete na garagem um carro que voltou no calendário", () => {
-    const volta = 1 + TOTAL_DE_CARROS;
+    const volta = 1 + totalDeCarros;
     const p = acertar(acertar(PROGRESSO_INICIAL, 1), volta);
     expect(p.garagem).toHaveLength(1);
     expect(p.recordeAcertos).toBe(2);
@@ -116,16 +114,20 @@ describe("progresso", () => {
 
   it.each([
     ["vazio", null],
-    ["de outra versão", '{"versao":2,"diasSeguidos":9}'],
-    ["que não é objeto", "null"],
-  ])("começa do zero com progresso %s", (_, texto) => {
-    expect(lerProgresso(texto)).toEqual(PROGRESSO_INICIAL);
+    ["indefinido", undefined],
+    ["de outra versão", { versao: 2, diasSeguidos: 9 }],
+    ["que não é objeto", "oi"],
+  ])("começa do zero com progresso %s", (_, dados) => {
+    expect(validarProgresso(dados)).toEqual(PROGRESSO_INICIAL);
   });
 
   it("corrige números impossíveis", () => {
-    const p = lerProgresso(
-      '{"versao":1,"diasSeguidos":-3,"recordeAcertos":"8","estepes":99}',
-    );
+    const p = validarProgresso({
+      versao: 1,
+      diasSeguidos: -3,
+      recordeAcertos: "8",
+      estepes: 99,
+    });
     expect(p).toMatchObject({
       diasSeguidos: 0,
       recordeAcertos: 0,

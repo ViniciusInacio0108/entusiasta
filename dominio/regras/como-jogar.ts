@@ -1,4 +1,4 @@
-import { Marca } from "@/lib/enums";
+import { Marca } from "../enums";
 import type { Progresso } from "./progresso";
 
 export type Exemplo = {

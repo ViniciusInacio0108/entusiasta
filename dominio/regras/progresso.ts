@@ -1,5 +1,5 @@
-import { carroDoDia, carroPorId } from "@/lib/carros";
-import { Situacao } from "@/lib/enums";
+import type { Carro } from "../carro";
+import { Situacao } from "../enums";
 import { situacaoDaPartida } from "./partida";
 
 export type CarroGanho = { id: string; dia: number; tentativa: number };
@@ -55,9 +55,9 @@ export function diasSeguidosAte(progresso: Progresso, dia: number): number {
 export function registrarPalpite(
   progresso: Progresso,
   dia: number,
+  carro: Carro,
   palpite: string,
 ): Progresso {
-  const carro = carroDoDia(dia);
   const anteriores = palpitesDoDia(progresso, dia);
   if (situacaoDaPartida(anteriores, carro.letras) !== Situacao.Jogando) {
     return progresso;
@@ -104,38 +104,38 @@ export function registrarPalpite(
 const contagem = (valor: unknown): number =>
   Number.isInteger(valor) ? Math.max(0, valor as number) : 0;
 
-/** Lê o que está salvo no navegador, descartando o que não fizer sentido. */
-export function lerProgresso(texto: string | null): Progresso {
-  if (!texto) return PROGRESSO_INICIAL;
-  try {
-    const salvo = JSON.parse(texto);
-    if (salvo?.versao !== 1) return PROGRESSO_INICIAL;
-    const partida = salvo.partida;
-    const garagem: unknown[] = Array.isArray(salvo.garagem) ? salvo.garagem : [];
-    return {
-      versao: 1,
-      viuComoJogar: salvo.viuComoJogar === true,
-      partida:
-        Number.isInteger(partida?.dia) && Array.isArray(partida.palpites)
-          ? {
-              dia: partida.dia,
-              palpites: partida.palpites.filter(
-                (palpite: unknown) => typeof palpite === "string",
-              ),
-            }
-          : null,
-      ultimoDia: Number.isInteger(salvo.ultimoDia) ? salvo.ultimoDia : null,
-      diasSeguidos: contagem(salvo.diasSeguidos),
-      recordeDias: contagem(salvo.recordeDias),
-      acertosSeguidos: contagem(salvo.acertosSeguidos),
-      recordeAcertos: contagem(salvo.recordeAcertos),
-      estepes: Math.min(MAXIMO_DE_ESTEPES, contagem(salvo.estepes)),
-      garagem: garagem.filter(
-        (ganho): ganho is CarroGanho =>
-          carroPorId((ganho as CarroGanho | null)?.id ?? "") !== undefined,
-      ),
-    };
-  } catch {
-    return PROGRESSO_INICIAL;
-  }
+function ehCarroGanho(valor: unknown): valor is CarroGanho {
+  const ganho = valor as CarroGanho | null;
+  return (
+    typeof ganho?.id === "string" &&
+    Number.isInteger(ganho.dia) &&
+    Number.isInteger(ganho.tentativa)
+  );
+}
+
+/** Aceita dados de qualquer origem e descarta o que não fizer sentido. */
+export function validarProgresso(dados: unknown): Progresso {
+  const salvo = dados as Partial<Progresso> | null;
+  if (salvo?.versao !== PROGRESSO_INICIAL.versao) return PROGRESSO_INICIAL;
+  const { partida, garagem, ultimoDia } = salvo;
+  return {
+    versao: PROGRESSO_INICIAL.versao,
+    viuComoJogar: salvo.viuComoJogar === true,
+    partida:
+      partida && Number.isInteger(partida.dia) && Array.isArray(partida.palpites)
+        ? {
+            dia: partida.dia,
+            palpites: partida.palpites.filter(
+              (palpite: unknown) => typeof palpite === "string",
+            ),
+          }
+        : null,
+    ultimoDia: Number.isInteger(ultimoDia) ? (ultimoDia as number) : null,
+    diasSeguidos: contagem(salvo.diasSeguidos),
+    recordeDias: contagem(salvo.recordeDias),
+    acertosSeguidos: contagem(salvo.acertosSeguidos),
+    recordeAcertos: contagem(salvo.recordeAcertos),
+    estepes: Math.min(MAXIMO_DE_ESTEPES, contagem(salvo.estepes)),
+    garagem: Array.isArray(garagem) ? garagem.filter(ehCarroGanho) : [],
+  };
 }

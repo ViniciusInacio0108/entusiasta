@@ -1,12 +1,13 @@
-import { TOTAL_DE_CARROS, type Carro } from "@/lib/carros";
-import { ehIcone } from "@/lib/desenhos";
+import type { Carro } from "../carro";
+import type { Catalogo } from "../catalogo";
 import {
   Compartilhamento,
   EstadoDoDesenho,
   Marca,
   Situacao,
-} from "@/lib/enums";
-import { plural } from "@/lib/plural";
+} from "../enums";
+import { plural } from "../plural";
+import { carrosGanhos } from "./garagem";
 import { avaliar, CHANCES, situacaoDaPartida } from "./partida";
 import { diasSeguidosAte, palpitesDoDia, type Progresso } from "./progresso";
 
@@ -43,6 +44,7 @@ export function montarResultado(
   progresso: Progresso,
   dia: number,
   carro: Carro,
+  catalogo: Catalogo,
 ): ResultadoDoDia {
   const palpites = palpitesDoDia(progresso, dia);
   const acertou =
@@ -59,9 +61,9 @@ export function montarResultado(
     faixa: acertou
       ? `${carro.marca.toUpperCase()} · ${carro.ano}`
       : "O CARRO ERA",
-    icone: ehIcone(carro),
+    icone: carro.icone,
     naGaragem: `${carro.nome} está na sua garagem`,
-    contagemDaGaragem: `${progresso.garagem.length} de ${TOTAL_DE_CARROS}`,
+    contagemDaGaragem: `${carrosGanhos(progresso, catalogo).length} de ${catalogo.totalDeCarros}`,
     diasSeguidos,
     recordeAcertos,
     resumo: [
