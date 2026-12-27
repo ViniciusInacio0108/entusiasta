@@ -3,8 +3,8 @@
 Aplicação para quem gosta realmente de carros se divertir um pouco.
 
 Todo dia tem um carro novo, igual para todo mundo. O jogador começa com uma
-dica e tem 5 chances de acertar o nome. Cada erro libera mais uma dica, e cada
-acerto coloca o carro na garagem.
+dica e a carroceria, e tem 5 chances de acertar o nome. Os três primeiros erros
+liberam a década, o país e a marca. Cada acerto coloca o carro na garagem.
 
 ## Rodar no computador
 

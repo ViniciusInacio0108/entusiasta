@@ -4,6 +4,7 @@ import {
   PalpiteRecusado,
   Situacao,
   Tela,
+  TipoDeDica,
 } from "@/dominio/enums";
 import {
   apagarLetra,
@@ -33,12 +34,19 @@ describe("jogo do dia", () => {
     ]);
   });
 
+  it("começa só com a carroceria aberta", () => {
+    const { dicas } = montarJogoDoDia(PROGRESSO_INICIAL, 1, carro, "");
+    expect(dicas.filter((dica) => dica.valor)).toEqual([
+      { titulo: TipoDeDica.Carroceria, valor: carro.carroceria },
+    ]);
+  });
+
   it("libera uma dica e passa para a próxima linha depois de um erro", () => {
     const p = chutar(PROGRESSO_INICIAL, 1, outro.letras);
     const { linhas, dicas } = montarJogoDoDia(p, 1, carro, "");
     expect(linhas[0].marcas).toHaveLength(carro.letras.length);
     expect(linhas[1].atual).toBe(true);
-    expect(dicas.filter((dica) => dica.valor)).toHaveLength(1);
+    expect(dicas.filter((dica) => dica.valor)).toHaveLength(2);
   });
 
   it("não deixa linha atual quando a partida acabou", () => {

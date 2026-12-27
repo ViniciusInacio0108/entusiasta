@@ -56,16 +56,19 @@ export function situacaoDaPartida(
 
 export type Dica = { titulo: TipoDeDica; valor: string | null };
 
-/** Cada erro libera mais uma dica, nesta ordem. */
+/** Dicas extras que já aparecem antes do primeiro palpite. */
+export const DICAS_NO_COMECO = 1;
+
+/** As primeiras já vêm abertas. Depois, cada erro libera mais uma, nesta ordem. */
 export function dicasDoCarro(carro: Carro, erros: number): Dica[] {
   const dicas: [TipoDeDica, string][] = [
+    [TipoDeDica.Carroceria, carro.carroceria],
     [TipoDeDica.Decada, carro.decada],
     [TipoDeDica.Pais, carro.pais],
-    [TipoDeDica.Carroceria, carro.carroceria],
     [TipoDeDica.Marca, carro.marca],
   ];
   return dicas.map(([titulo, valor], i) => ({
     titulo,
-    valor: i < erros ? valor : null,
+    valor: i < DICAS_NO_COMECO + erros ? valor : null,
   }));
 }
