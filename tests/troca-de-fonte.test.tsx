@@ -42,6 +42,7 @@ function criarBackend() {
         return () => {};
       },
     },
+    relogio: { dia: () => 1, observar: () => () => {} },
     compartilhar: vi.fn(async () => Compartilhamento.Copiado),
   } satisfies Servicos;
 

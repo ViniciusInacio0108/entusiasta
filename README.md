@@ -23,6 +23,16 @@ Depois, abra http://localhost:3000.
 | `npm run lint` | Confere o código |
 | `npm run build` | Gera o site estático na pasta `out/` |
 
+## Pular carros para testar
+
+No `npm run dev` aparece no topo uma barra com dois botões. "Próximo carro" avança
+um dia, sem esperar a meia-noite, e "Zerar tudo" apaga o progresso e volta para
+hoje.
+
+Para ter a barra também no site de STG, defina a variável `AMBIENTE=stg` só no
+build dele. **Não a defina em produção.** Sem ela, o build não leva o código da
+barra.
+
 ## Onde fica cada coisa
 
 - `dados/carros.json`: os carros, com dicas e curiosidade. A origem é a planilha
@@ -46,6 +56,8 @@ Depois, abra http://localhost:3000.
   - `dia.ts`: `DIA_INICIAL` é a data do desafio nº 1. Ajuste no lançamento.
 - `externo/`: atende às portas. Hoje lê os arquivos JSON e guarda o progresso no
   navegador.
+  O dia vem de `relogio-de-brasilia.ts`, e `relogio-de-teste.ts` só é usado pela
+  barra de teste, que fica em `app/teste/`.
 - `components/`: a interface. Recebe os dados prontos e só desenha.
   - `celular/` e `computador/`: as páginas de cada versão.
   - `comuns/`: as peças que as duas usam, como a placa e o teclado.
