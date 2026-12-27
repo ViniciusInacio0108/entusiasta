@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-fundo: #dde2e6;
+  --color-tinta: #10151c;
+  --color-azul: #0a3fa8;
+  --color-verde: #0f7a43;
+  --color-ouro: #ffc52e;
+  --color-chumbo: #5b6570;
+  --color-asfalto: #37414b;
+  --color-cinza: #c9d0d6;
+  --font-sans: var(--font-barlow), system-ui, sans-serif;
+  --font-placa: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+}
+
+body {
+  background: var(--color-fundo);
+  color: var(--color-tinta);
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tinta);
+  outline-offset: 2px;
+}
+
+@keyframes revelar {
+  from {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes tremer {
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+.revelar {
+  animation: revelar 350ms ease-out backwards;
+}
+
+.tremer {
+  animation: tremer 120ms linear 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revelar,
+  .tremer {
+    animation: none;
+  }
+}
