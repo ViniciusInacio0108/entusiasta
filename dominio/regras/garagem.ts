@@ -13,7 +13,6 @@ const NOME_DA_CATEGORIA: Record<Categoria, string> = {
   [Categoria.Picape]: "Picape",
   [Categoria.Conversivel]: "Conversível",
   [Categoria.Jipe]: "Jipe",
-  [Categoria.Van]: "Van",
   [Categoria.Microcarro]: "Microcarro",
 };
 

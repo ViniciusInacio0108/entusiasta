@@ -28,7 +28,6 @@ export enum Categoria {
   Picape = "picape",
   Conversivel = "conversivel",
   Jipe = "jipe",
-  Van = "van",
   Microcarro = "micro",
 }
 
