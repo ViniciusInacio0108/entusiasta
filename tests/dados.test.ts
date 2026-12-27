@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import calendario from "@/dados/calendario.json";
 import { CARROS, carroDoDia, carroPorId, estaNaLista, TOTAL_DE_CARROS } from "@/lib/carros";
-import { corDoCarro, desenhoDoCarro, DESENHOS_CATEGORIA, ehIcone, ICONES } from "@/lib/desenhos";
+import { CorApagada } from "@/lib/cores";
+import { corDoCarro, coresDoDesenho, desenhoDoCarro, DESENHOS_CATEGORIA, ehIcone, ICONES } from "@/lib/desenhos";
 import { DIA_INICIAL, numeroDoDia } from "@/lib/dia";
-import { Categoria } from "@/lib/enums";
+import { Categoria, EstadoDoDesenho } from "@/lib/enums";
 
 describe("dados", () => {
   it("só coloca no calendário carros conferidos, sem repetir", () => {
@@ -71,6 +72,21 @@ describe("desenhos", () => {
     expect(ehIcone(uno)).toBe(false);
     expect(desenhoDoCarro(uno)).toBe(DESENHOS_CATEGORIA[Categoria.Hatch]);
     expect(corDoCarro(uno)).toBe(corDoCarro({ ...uno }));
+  });
+
+  it("apagado, todo carro fica com as mesmas cores", () => {
+    const cores = (id: string, estado: EstadoDoDesenho) =>
+      coresDoDesenho(carroPorId(id)!, estado);
+    expect(cores("skyline", EstadoDoDesenho.Apagado)).toEqual({
+      lataria: CorApagada.Lataria,
+      teto: CorApagada.Teto,
+    });
+    expect(cores("uno", EstadoDoDesenho.Apagado)).toEqual(
+      cores("skyline", EstadoDoDesenho.Apagado),
+    );
+    expect(cores("skyline", EstadoDoDesenho.Normal).lataria).toBe(
+      ICONES.skyline.cor,
+    );
   });
 });
 

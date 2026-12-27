@@ -1,6 +1,6 @@
 import { plural } from "@/lib/plural";
 
-function Contador({ numero, linhas }: { numero: number; linhas: string[] }) {
+function Contador({ numero, linhas }: { numero: number; linhas: [string, string] }) {
   return (
     <div className="flex items-center gap-2 rounded-md bg-white px-2.5 py-1.5 font-placa text-base leading-[17px] font-semibold">
       <span className="text-[32px] leading-[34px] font-bold">{numero}</span>
@@ -24,19 +24,17 @@ export function Sequencias({
     <div className="grid grid-cols-2 gap-1.5">
       <Contador
         numero={dias}
-        linhas={
-          plural(dias, "dia jogado|seguido", "dias jogados|seguidos").split("|")
-        }
+        linhas={[
+          plural(dias, "dia jogado", "dias jogados"),
+          plural(dias, "seguido", "seguidos"),
+        ]}
       />
       <Contador
         numero={recordeAcertos}
-        linhas={
-          plural(
-            recordeAcertos,
-            "acerto seguido,|seu recorde",
-            "acertos seguidos,|seu recorde",
-          ).split("|")
-        }
+        linhas={[
+          plural(recordeAcertos, "acerto seguido,", "acertos seguidos,"),
+          "seu recorde",
+        ]}
       />
     </div>
   );

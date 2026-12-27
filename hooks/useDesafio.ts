@@ -24,6 +24,12 @@ import {
 /** Tempo para ver as cores do último palpite antes do resultado. */
 const ESPERA_DO_RESULTADO = 1800;
 
+/** Um botão da página que não é tecla do jogo. */
+function estaEmOutroBotao(alvo: EventTarget | null): boolean {
+  if (!(alvo instanceof HTMLButtonElement)) return false;
+  return alvo.closest<HTMLElement>("div[data-teclado]") === null;
+}
+
 /** Liga as regras ao que a pessoa faz na tela: digitar, chutar e navegar. */
 export function useDesafio(progresso: Progresso, dia: number, carro: Carro) {
   const [escolhida, setEscolhida] = useState(Tela.Jogo);
@@ -96,11 +102,7 @@ export function useDesafio(progresso: Progresso, dia: number, carro: Carro) {
 
     if (evento.key === Tecla.Chutar) {
       // Enter em um botão fora do teclado do jogo aciona o próprio botão.
-      const botao =
-        evento.target instanceof Element
-          ? evento.target.closest("button")
-          : null;
-      if (botao && !botao.closest("[data-teclado]")) return;
+      if (estaEmOutroBotao(evento.target)) return;
       evento.preventDefault();
       if (!evento.repeat) chutar();
     } else if (evento.key === Tecla.Apagar) {

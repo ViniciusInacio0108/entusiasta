@@ -1,4 +1,4 @@
-import { Compartilhamento } from "./enums";
+import { Compartilhamento, ErroDoNavegador } from "./enums";
 
 /** No celular abre o menu de compartilhar. No computador copia o texto. */
 export async function compartilhar(texto: string): Promise<Compartilhamento> {
@@ -9,7 +9,10 @@ export async function compartilhar(texto: string): Promise<Compartilhamento> {
       return Compartilhamento.Enviado;
     } catch (erro) {
       // A pessoa fechou o menu: não há o que avisar.
-      if (erro instanceof DOMException && erro.name === "AbortError") {
+      const cancelou =
+        erro instanceof DOMException &&
+        erro.name === ErroDoNavegador.Cancelado;
+      if (cancelou) {
         return Compartilhamento.Enviado;
       }
     }

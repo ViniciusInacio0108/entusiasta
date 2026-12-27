@@ -1,6 +1,11 @@
 import { TOTAL_DE_CARROS, type Carro } from "@/lib/carros";
 import { ehIcone } from "@/lib/desenhos";
-import { Compartilhamento, Marca, Situacao } from "@/lib/enums";
+import {
+  Compartilhamento,
+  EstadoDoDesenho,
+  Marca,
+  Situacao,
+} from "@/lib/enums";
 import { plural } from "@/lib/plural";
 import { avaliar, CHANCES, situacaoDaPartida } from "./partida";
 import { diasSeguidosAte, palpitesDoDia, type Progresso } from "./progresso";
@@ -13,6 +18,7 @@ const EMOJI: Record<Marca, string> = {
 
 export type ResultadoDoDia = {
   acertou: boolean;
+  estadoDoDesenho: EstadoDoDesenho;
   titulo: string;
   faixa: string;
   icone: boolean;
@@ -46,6 +52,9 @@ export function montarResultado(
 
   return {
     acertou,
+    estadoDoDesenho: acertou
+      ? EstadoDoDesenho.Normal
+      : EstadoDoDesenho.Apagado,
     titulo: tituloDoResultado(acertou, palpites.length),
     faixa: acertou
       ? `${carro.marca.toUpperCase()} · ${carro.ano}`
@@ -78,15 +87,12 @@ export function textoParaCompartilhar(
   return [...resumo, "", ...emojis, "", endereco].join("\n");
 }
 
-export function avisoDoCompartilhamento(
-  compartilhamento: Compartilhamento,
-): string | null {
-  switch (compartilhamento) {
-    case Compartilhamento.Enviado:
-      return null;
-    case Compartilhamento.Copiado:
-      return "Resultado copiado. É só colar na conversa.";
-    case Compartilhamento.Falhou:
-      return "Não deu para copiar neste navegador.";
-  }
-}
+/** O que dizer depois de compartilhar. Se o menu abriu, não precisa de aviso. */
+export const AVISO_DO_COMPARTILHAMENTO: Record<
+  Compartilhamento,
+  string | null
+> = {
+  [Compartilhamento.Enviado]: null,
+  [Compartilhamento.Copiado]: "Resultado copiado. É só colar na conversa.",
+  [Compartilhamento.Falhou]: "Não deu para copiar neste navegador.",
+};

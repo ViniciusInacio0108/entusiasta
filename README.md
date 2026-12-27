@@ -35,6 +35,8 @@ Depois, abra http://localhost:3000.
 - `components/`: a interface. Recebe os dados prontos e só desenha.
 - `hooks/useDesafio.ts`: liga as regras ao que a pessoa digita e toca.
 - `lib/enums.ts`: todos os enums.
+- `lib/cores.ts`: as cores dos desenhos. As cores da interface têm nome no
+  `@theme` de `app/globals.css`. O lint recusa cor ou comparação com texto solto.
 - `lib/dia.ts`: `DIA_INICIAL` é a data do desafio nº 1. Ajuste no lançamento.
 - `lib/desenhos.ts`: um desenho por categoria e os 20 ícones personalizados.
 - `tests/`: os testes.

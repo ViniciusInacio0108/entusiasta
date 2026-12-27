@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { carroDoDia, CARROS } from "@/lib/carros";
-import { PalpiteRecusado, Situacao, Tela } from "@/lib/enums";
+import { EstadoDaPlaca, PalpiteRecusado, Situacao, Tela } from "@/lib/enums";
 import {
   apagarLetra,
   avisoDoPalpite,
@@ -23,7 +23,10 @@ describe("jogo do dia", () => {
     const { linhas } = montarJogoDoDia(PROGRESSO_INICIAL, 1, carro, "AB");
     expect(linhas).toHaveLength(5);
     expect(linhas[0]).toMatchObject({ letras: "AB", atual: true });
-    expect(linhas.slice(1).every((linha) => linha.futura)).toBe(true);
+    expect(linhas.map((linha) => linha.estado)).toEqual([
+      EstadoDaPlaca.Normal,
+      ...Array(4).fill(EstadoDaPlaca.Apagada),
+    ]);
   });
 
   it("libera uma dica e passa para a próxima linha depois de um erro", () => {

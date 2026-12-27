@@ -102,9 +102,7 @@ export function registrarPalpite(
 }
 
 const contagem = (valor: unknown): number =>
-  typeof valor === "number" && Number.isInteger(valor) && valor >= 0
-    ? valor
-    : 0;
+  Number.isInteger(valor) ? Math.max(0, valor as number) : 0;
 
 /** Lê o que está salvo no navegador, descartando o que não fizer sentido. */
 export function lerProgresso(texto: string | null): Progresso {

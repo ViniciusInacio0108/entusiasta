@@ -1,4 +1,4 @@
-import { Marca } from "@/lib/enums";
+import { EstadoDaPlaca, Marca, TamanhoDaPlaca } from "@/lib/enums";
 
 const CORES: Record<Marca, string> = {
   [Marca.Certa]: "bg-verde text-white",
@@ -12,61 +12,98 @@ const DESCRICAO: Record<Marca, string> = {
   [Marca.Ausente]: "não tem",
 };
 
+const ESTILO_DO_ESTADO: Record<
+  EstadoDaPlaca,
+  { borda: string; faixa: string; fundo: string }
+> = {
+  [EstadoDaPlaca.Normal]: {
+    borda: "border-tinta",
+    faixa: "bg-azul text-white",
+    fundo: "bg-white",
+  },
+  [EstadoDaPlaca.Apagada]: {
+    borda: "border-placa-apagada",
+    faixa: "bg-placa-apagada text-tinta",
+    fundo: "bg-placa-vazia",
+  },
+};
+
+/** Cada fonte vale para nomes de até tantas letras. A última vale para todos. */
+const ESTILO_DO_TAMANHO: Record<
+  TamanhoDaPlaca,
+  {
+    larguraDaLetra: number;
+    altura: string;
+    faixa: string;
+    fontes: { ate: number; classe: string }[];
+  }
+> = {
+  [TamanhoDaPlaca.Normal]: {
+    larguraDaLetra: 60,
+    altura: "h-[clamp(22px,8dvh-30px,46px)] lg:h-[46px]",
+    faixa: "h-[15px] text-[11px] leading-[15px]",
+    fontes: [
+      { ate: 8, classe: "text-[clamp(20px,7dvh-25px,42px)]" },
+      { ate: Infinity, classe: "text-[clamp(20px,7dvh-27px,32px)]" },
+    ],
+  },
+  [TamanhoDaPlaca.Grande]: {
+    larguraDaLetra: 64,
+    altura: "h-[62px]",
+    faixa: "h-[22px] text-[15px] leading-[22px]",
+    fontes: [
+      { ate: 6, classe: "text-[62px]" },
+      { ate: 8, classe: "text-[48px]" },
+      { ate: Infinity, classe: "text-[36px]" },
+    ],
+  },
+};
+
 /** Uma placa de carro com um nome. Estica conforme o número de letras. */
 export function Placa({
   letras,
-  tamanho,
+  quantidade,
   marcas,
   faixa,
-  apagada = false,
-  grande = false,
+  estado = EstadoDaPlaca.Normal,
+  tamanho = TamanhoDaPlaca.Normal,
   revelar = false,
   tremer = false,
 }: {
   letras: string;
-  tamanho: number;
+  /** Quantas letras cabem na placa. */
+  quantidade: number;
   marcas?: (Marca | undefined)[];
   faixa: string;
-  apagada?: boolean;
-  grande?: boolean;
+  estado?: EstadoDaPlaca;
+  tamanho?: TamanhoDaPlaca;
   revelar?: boolean;
   tremer?: boolean;
 }) {
-  const altura = grande
-    ? "h-[62px]"
-    : "h-[clamp(22px,8dvh-30px,46px)] lg:h-[46px]";
-  const fonte = grande
-    ? tamanho > 8
-      ? "text-[36px]"
-      : tamanho > 6
-        ? "text-[48px]"
-        : "text-[62px]"
-    : tamanho > 8
-      ? "text-[clamp(20px,7dvh-27px,32px)]"
-      : "text-[clamp(20px,7dvh-25px,42px)]";
+  const { borda, faixa: corDaFaixa, fundo } = ESTILO_DO_ESTADO[estado];
+  const medidas = ESTILO_DO_TAMANHO[tamanho];
+  const fonte = medidas.fontes.find(({ ate }) => quantidade <= ate)?.classe;
 
   return (
     <div
-      className={`mx-auto w-full overflow-hidden rounded-lg border-3 font-placa ${
-        apagada ? "border-[#a9b3bc]" : "border-tinta"
-      } ${tremer ? "tremer" : ""}`}
-      style={{ maxWidth: tamanho * (grande ? 64 : 60) + 6 }}
+      className={`mx-auto w-full overflow-hidden rounded-lg border-3 font-placa ${borda} ${
+        tremer ? "tremer" : ""
+      }`}
+      style={{ maxWidth: quantidade * medidas.larguraDaLetra + 6 }}
     >
       <div
-        className={`text-center font-semibold tracking-[.08em] ${
-          grande ? "h-[22px] text-[15px] leading-[22px]" : "h-[15px] text-[11px] leading-[15px]"
-        } ${apagada ? "bg-[#a9b3bc] text-tinta" : "bg-azul text-white"}`}
+        className={`text-center font-semibold tracking-[.08em] ${medidas.faixa} ${corDaFaixa}`}
       >
         {faixa}
       </div>
-      <div className={`flex font-bold ${altura} ${fonte} leading-none`}>
-        {Array.from({ length: tamanho }, (_, i) => {
+      <div className={`flex font-bold ${medidas.altura} ${fonte} leading-none`}>
+        {Array.from({ length: quantidade }, (_, i) => {
           const marca = marcas?.[i];
           return (
             <span
               key={i}
               className={`flex min-w-0 flex-1 items-center justify-center border-tinta/20 not-first:border-l ${
-                marca ? CORES[marca] : apagada ? "bg-[#eef1f3]" : "bg-white"
+                marca ? CORES[marca] : fundo
               } ${marca && revelar ? "revelar" : ""}`}
               style={revelar ? { animationDelay: `${i * 90}ms` } : undefined}
             >

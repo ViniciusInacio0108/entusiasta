@@ -82,3 +82,32 @@ export enum Tecla {
   Apagar = "Backspace",
   Chutar = "Enter",
 }
+
+export enum EstadoDoDesenho {
+  Normal = "normal",
+  /** Em cinza, para quando a pessoa não acertou. */
+  Apagado = "apagado",
+}
+
+export enum EstadoDaPlaca {
+  Normal = "normal",
+  /** Chances que ainda não foram usadas. */
+  Apagada = "apagada",
+}
+
+export enum TamanhoDaPlaca {
+  Normal = "normal",
+  Grande = "grande",
+}
+
+/** Placa dos carros na garagem. */
+export enum TipoDePlaca {
+  Comum = "comum",
+  /** Placa preta, dos clássicos. */
+  Colecao = "colecao",
+}
+
+/** Erros do navegador que o jogo trata. Os valores são os de DOMException.name. */
+export enum ErroDoNavegador {
+  Cancelado = "AbortError",
+}

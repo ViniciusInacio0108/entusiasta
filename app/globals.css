@@ -9,6 +9,18 @@
   --color-chumbo: #5b6570;
   --color-asfalto: #37414b;
   --color-cinza: #c9d0d6;
+  --color-placa-apagada: #a9b3bc;
+  --color-placa-vazia: #eef1f3;
+  --color-colecao: #14171a;
+  --color-colecao-letra: #d5dadf;
+  --color-colecao-borda: #7b858e;
+  --color-tecla-usada: #a3adb6;
+  --color-tecla-usada-letra: #2b343d;
+  --color-carteira: #bfe0cc;
+  --color-carteira-escura: #14553a;
+  --color-carteira-clara: #eaf6ee;
+  --color-carteira-titulo: #1d4a36;
+  --color-carteira-barra: #8fc3a4;
   --font-sans: var(--font-barlow), system-ui, sans-serif;
   --font-placa: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
 }

@@ -77,10 +77,10 @@ export function JogoDoDia({
                 // Mudar a chave repete o tremor a cada aviso.
                 key={linha.atual ? `${i}-${aviso?.vez ?? 0}` : i}
                 letras={linha.letras}
-                tamanho={jogo.tamanho}
+                quantidade={jogo.tamanho}
                 marcas={linha.marcas}
                 faixa={linha.faixa}
-                apagada={linha.futura}
+                estado={linha.estado}
                 revelar={chutouAgora && i === ultimoPalpite}
                 tremer={linha.atual && aviso !== null}
               />

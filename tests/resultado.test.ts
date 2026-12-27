@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { CARROS, carroPorId } from "@/lib/carros";
-import { Compartilhamento } from "@/lib/enums";
+import { Compartilhamento, EstadoDoDesenho } from "@/lib/enums";
 import { PROGRESSO_INICIAL, type Progresso } from "@/regras/progresso";
 import {
-  avisoDoCompartilhamento,
+  AVISO_DO_COMPARTILHAMENTO,
   montarResultado,
   textoParaCompartilhar,
 } from "@/regras/resultado";
@@ -42,6 +42,7 @@ describe("resultado", () => {
     );
     expect(resultado).toMatchObject({
       acertou: false,
+      estadoDoDesenho: EstadoDoDesenho.Apagado,
       faixa: "O CARRO ERA",
       diasSeguidos: 12,
       recordeAcertos: 8,
@@ -60,8 +61,8 @@ describe("resultado", () => {
   });
 
   it("só avisa quando copiou ou falhou", () => {
-    expect(avisoDoCompartilhamento(Compartilhamento.Enviado)).toBeNull();
-    expect(avisoDoCompartilhamento(Compartilhamento.Copiado)).toContain("copiado");
-    expect(avisoDoCompartilhamento(Compartilhamento.Falhou)).toContain("Não deu");
+    expect(AVISO_DO_COMPARTILHAMENTO[Compartilhamento.Enviado]).toBeNull();
+    expect(AVISO_DO_COMPARTILHAMENTO[Compartilhamento.Copiado]).toContain("copiado");
+    expect(AVISO_DO_COMPARTILHAMENTO[Compartilhamento.Falhou]).toContain("Não deu");
   });
 });

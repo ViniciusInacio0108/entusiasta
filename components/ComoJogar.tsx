@@ -18,7 +18,7 @@ export function ComoJogar({ aoJogar }: { aoJogar: () => void }) {
           <div key={letras}>
             <Placa
               letras={letras}
-              tamanho={letras.length}
+              quantidade={letras.length}
               faixa="EXEMPLO"
               marcas={marcas}
             />

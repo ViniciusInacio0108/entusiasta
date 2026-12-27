@@ -1,5 +1,5 @@
 import { estaNaLista, type Carro } from "@/lib/carros";
-import { Marca, PalpiteRecusado, Situacao, Tela } from "@/lib/enums";
+import { EstadoDaPlaca, Marca, PalpiteRecusado, Situacao, Tela } from "@/lib/enums";
 import {
   avaliar,
   CHANCES,
@@ -20,8 +20,7 @@ export type LinhaDePalpite = {
   faixa: string;
   /** A linha em que a pessoa está digitando. */
   atual: boolean;
-  /** Linhas que ainda não foram usadas. */
-  futura: boolean;
+  estado: EstadoDaPlaca;
 };
 
 export type JogoDoDia = {
@@ -55,7 +54,8 @@ export function montarJogoDoDia(
       marcas: palpite ? avaliar(palpite, resposta) : undefined,
       faixa: `${i + 1}ª CHANCE`,
       atual,
-      futura: !palpite && !atual,
+      estado:
+        palpite || atual ? EstadoDaPlaca.Normal : EstadoDaPlaca.Apagada,
     };
   });
 
@@ -83,18 +83,19 @@ export function recusarPalpite(
   return null;
 }
 
+const AVISO: Record<PalpiteRecusado, (tamanho: number) => string> = {
+  [PalpiteRecusado.Incompleto]: (tamanho) =>
+    `Faltam letras: o nome tem ${tamanho}.`,
+  [PalpiteRecusado.Repetido]: () => "Você já chutou esse carro.",
+  [PalpiteRecusado.ForaDaLista]: () =>
+    "Esse carro não está na lista. Você não perdeu a chance.",
+};
+
 export function avisoDoPalpite(
   motivo: PalpiteRecusado,
   tamanho: number,
 ): string {
-  switch (motivo) {
-    case PalpiteRecusado.Incompleto:
-      return `Faltam letras: o nome tem ${tamanho}.`;
-    case PalpiteRecusado.Repetido:
-      return "Você já chutou esse carro.";
-    case PalpiteRecusado.ForaDaLista:
-      return "Esse carro não está na lista. Você não perdeu a chance.";
-  }
+  return AVISO[motivo](tamanho);
 }
 
 /** Acrescenta uma letra, sem passar do tamanho do nome. */

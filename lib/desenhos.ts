@@ -1,5 +1,6 @@
 import type { Carro } from "./carros";
-import { Categoria } from "./enums";
+import { CorApagada, CorDaPeca, Pintura } from "./cores";
+import { Categoria, EstadoDoDesenho } from "./enums";
 
 /** Silhueta de perfil, com a frente para a esquerda, em uma área de 200 x 90. */
 export type Desenho = {
@@ -235,9 +236,9 @@ export const DESENHOS_CATEGORIA: Record<Categoria, Desenho> = {
 };
 
 /** Carros famosos, com desenho e cor próprios. A chave é o id do carro. */
-export const ICONES: Record<string, Desenho & { cor: string }> = {
+export const ICONES: Record<string, Desenho & { cor: Pintura }> = {
   "fusca": {
-    "cor": "#8FC1E3",
+    "cor": Pintura.AzulClaro,
     "corpo": "M16 64 Q17 47 34 43 Q50 40 66 40 Q78 14 106 14 Q140 15 158 40 Q180 45 183 64 Q183 69 176 69 L24 69 Q16 69 16 64 Z",
     "janelas": [
       "M74 39 Q84 21 102 20 L102 39 Z",
@@ -259,7 +260,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "kombi": {
-    "cor": "#E4572E",
+    "cor": Pintura.Laranja,
     "corpo": "M12 66 L12 44 Q14 17 32 13 Q38 11 48 11 L172 11 Q187 12 188 28 L189 66 Q189 70 184 70 L18 70 Q12 70 12 66 Z",
     "teto": "M12 45 L12 44 Q14 17 32 13 Q38 11 48 11 L172 11 Q187 12 188 28 L188.5 45 Z",
     "janelas": [
@@ -285,7 +286,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "opala": {
-    "cor": "#D9A441",
+    "cor": Pintura.Dourado,
     "corpo": "M8 60 L9 46 Q10 41 20 41 L72 39 L90 21 Q94 18 102 18 L124 18 Q134 18 142 24 L164 39 L188 42 Q192 43 192 49 L191 61 Q190 66 184 66 L16 66 Q8 66 8 60 Z",
     "janelas": [
       "M80 38 L94 23 L112 23 L112 38 Z",
@@ -307,7 +308,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "brasilia": {
-    "cor": "#F2C230",
+    "cor": Pintura.Amarelo,
     "corpo": "M14 60 L14 45 Q15 41 24 40 L58 38 L76 19 Q80 15 88 15 L140 15 Q147 15 152 20 L178 42 Q182 45 182 50 L182 60 Q182 66 176 66 L20 66 Q14 66 14 60 Z",
     "janelas": [
       "M66 37 L81 20 L94 19 L94 37 Z",
@@ -330,7 +331,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "maverick": {
-    "cor": "#E4572E",
+    "cor": Pintura.Laranja,
     "corpo": "M6 60 L8 45 Q9 41 18 41 L80 39 L100 22 Q104 18 112 18 L126 18 Q134 18 142 22 L180 39 Q190 41 191 47 L190 61 Q189 66 184 66 L14 66 Q6 66 6 60 Z",
     "janelas": [
       "M89 38 L104 23 L122 22 L122 38 Z",
@@ -353,7 +354,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "chevette": {
-    "cor": "#D9D3C0",
+    "cor": Pintura.Areia,
     "corpo": "M16 60 L17 47 Q18 42 27 41 L66 39 L84 21 Q88 17 96 17 L124 17 Q131 17 136 22 L152 38 L174 40 Q180 41 180 47 L180 60 Q180 66 174 66 L22 66 Q16 66 16 60 Z",
     "janelas": [
       "M75 38 L89 22 L106 21 L106 38 Z",
@@ -375,7 +376,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "karmann-ghia": {
-    "cor": "#E0605E",
+    "cor": Pintura.Coral,
     "corpo": "M10 60 Q9 48 24 45 Q46 40 72 40 Q88 19 112 19 Q136 19 154 38 Q180 42 187 56 Q188 66 180 66 L18 66 Q10 66 10 60 Z",
     "janelas": [
       "M81 39 Q94 24 110 23 L110 39 Z",
@@ -397,7 +398,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "puma-gte": {
-    "cor": "#F2B705",
+    "cor": Pintura.Ouro,
     "corpo": "M10 60 Q10 50 26 47 Q52 42 80 41 Q96 24 118 24 Q138 25 178 42 Q188 46 188 56 Q188 66 180 66 L18 66 Q10 66 10 60 Z",
     "janelas": [
       "M90 40 Q102 28 118 28 L120 40 Z"
@@ -420,7 +421,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "gol-gti": {
-    "cor": "#C9CFD4",
+    "cor": Pintura.Prata,
     "corpo": "M14 60 L15 47 Q16 43 25 42 L66 39 L86 20 Q90 16 98 16 L142 16 Q149 16 153 21 L172 42 Q176 45 176 50 L176 60 Q176 66 170 66 L20 66 Q14 66 14 60 Z M148 17 L166 21 L165 26 L154 25 Z",
     "janelas": [
       "M76 38 L91 21 L116 20 L116 38 Z",
@@ -443,7 +444,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "charger": {
-    "cor": "#E8803A",
+    "cor": Pintura.LaranjaClaro,
     "corpo": "M6 60 L7 44 Q8 41 16 41 L84 39 L104 21 Q108 18 116 18 L128 18 Q138 18 148 24 L176 38 L188 39 Q193 40 192 46 L191 61 Q190 66 184 66 L14 66 Q6 66 6 60 Z",
     "janelas": [
       "M93 38 L108 23 L126 22 L126 38 Z",
@@ -466,7 +467,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "skyline": {
-    "cor": "#5BA4E6",
+    "cor": Pintura.Azul,
     "corpo": "M8 60 L9 47 Q10 43 19 42 L70 39 L90 22 Q94 18 102 18 L130 18 Q138 18 144 23 L164 37 L186 39 Q191 40 191 46 L190 61 Q189 66 184 66 L14 66 Q8 66 8 60 Z M168 39 L170 30 L161 30 L161 26 L193 24 L193 29 L179 30 L177 40 Z",
     "janelas": [
       "M79 38 L95 24 L118 23 L118 38 Z",
@@ -489,7 +490,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "mustang": {
-    "cor": "#E0453A",
+    "cor": Pintura.Vermelho,
     "corpo": "M6 60 L8 44 Q9 40 18 40 L86 39 L106 22 Q110 19 116 19 L130 19 Q136 19 142 24 L166 38 L186 39 Q192 40 191 46 L190 61 Q189 66 184 66 L14 66 Q6 66 6 60 Z",
     "janelas": [
       "M95 38 L110 25 L126 25 L126 38 Z",
@@ -511,7 +512,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "countach": {
-    "cor": "#F2B705",
+    "cor": Pintura.Ouro,
     "corpo": "M5 63 L7 59 L68 37 L98 23 Q101 21 106 21 L126 22 L188 36 Q192 38 191 44 L188 62 Q187 66 181 66 L12 67 Q5 67 5 63 Z",
     "janelas": [
       "M76 38 L100 26 L118 26 L120 38 Z"
@@ -533,7 +534,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "f40": {
-    "cor": "#E0352B",
+    "cor": Pintura.VermelhoVivo,
     "corpo": "M5 62 L8 56 Q30 44 70 41 L96 25 Q100 22 108 22 L124 22 Q132 22 142 27 L180 40 L190 42 L190 61 Q189 66 183 66 L12 67 Q5 67 5 62 Z M174 41 L178 24 L192 22 L194 26 L192 44 Z",
     "janelas": [
       "M81 40 L99 27 L116 26 L118 40 Z"
@@ -555,7 +556,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "delorean": {
-    "cor": "#AEB6BC",
+    "cor": Pintura.Aco,
     "corpo": "M6 61 L9 52 Q24 44 74 40 L98 23 Q102 20 110 20 L124 20 Q132 20 142 25 L182 41 Q190 43 190 49 L189 61 Q188 66 182 66 L14 67 Q6 67 6 61 Z",
     "janelas": [
       "M84 39 L102 24 L118 23 L120 39 Z"
@@ -579,7 +580,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "911": {
-    "cor": "#D9D3C0",
+    "cor": Pintura.Areia,
     "corpo": "M10 60 Q10 48 30 45 Q50 42 70 40 Q86 19 112 19 Q142 20 178 42 Q188 47 188 56 Q188 66 180 66 L18 66 Q10 66 10 60 Z",
     "janelas": [
       "M79 39 Q92 24 108 23 L108 39 Z",
@@ -601,7 +602,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "supra": {
-    "cor": "#F08A24",
+    "cor": Pintura.LaranjaVivo,
     "corpo": "M7 60 Q8 48 24 45 Q54 40 78 39 Q94 21 118 20 Q146 21 178 38 Q191 42 191 52 L190 61 Q189 66 183 66 L14 66 Q7 66 7 60 Z M158 32 L164 20 L156 20 L156 16 L190 15 L190 20 L177 21 L173 40 Z",
     "janelas": [
       "M88 38 Q100 25 116 24 L118 38 Z",
@@ -623,7 +624,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "mini": {
-    "cor": "#E0453A",
+    "cor": Pintura.Vermelho,
     "corpo": "M40 60 L41 44 Q42 39 50 38 L70 36 L80 18 Q82 14 90 14 L142 14 Q150 14 153 20 L160 40 Q162 44 162 50 L162 60 Q162 66 156 66 L46 66 Q40 66 40 60 Z",
     "teto": "M78 21 L80 18 Q82 14 90 14 L142 14 Q150 14 153 20 L154 23 L77 23 Z",
     "janelas": [
@@ -646,7 +647,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "corvette": {
-    "cor": "#E0453A",
+    "cor": Pintura.Vermelho,
     "corpo": "M5 60 Q8 48 34 40 Q44 36 56 41 Q72 44 84 40 L104 24 Q108 21 116 21 L124 21 Q134 22 146 38 Q164 34 178 41 Q192 46 190 60 Q189 66 183 66 L12 66 Q5 66 5 60 Z",
     "janelas": [
       "M93 39 L108 25 L124 25 Q130 26 137 38 Z"
@@ -667,7 +668,7 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   },
   "impala": {
-    "cor": "#4FB3A9",
+    "cor": Pintura.Turquesa,
     "corpo": "M4 58 L5 46 Q6 41 16 41 L70 39 L88 22 Q92 18 100 18 L130 18 Q138 18 143 23 L156 38 L192 37 Q197 38 196 44 L195 60 Q194 66 188 66 L10 66 Q4 66 4 58 Z",
     "teto": "M85 25 L88 22 Q92 18 100 18 L130 18 Q138 18 143 23 L146 26 Z",
     "janelas": [
@@ -698,18 +699,18 @@ export function ehIcone(carro: Carro): boolean {
 
 /** Cores dos carros que não são ícones, para a garagem não ficar repetida. */
 const CORES = [
-  "#e4572e",
-  "#f2b705",
-  "#f2f4f5",
-  "#e05263",
-  "#5ba4e6",
-  "#6fbf8b",
-  "#d9a066",
-  "#4fb3a9",
+  Pintura.Laranja,
+  Pintura.Ouro,
+  Pintura.Branco,
+  Pintura.Framboesa,
+  Pintura.Azul,
+  Pintura.Verde,
+  Pintura.Caramelo,
+  Pintura.Turquesa,
 ];
 
 /** Ícones têm cor própria. Os outros ganham sempre a mesma cor, pelo id. */
-export function corDoCarro(carro: Carro): string {
+export function corDoCarro(carro: Carro): Pintura {
   if (ehIcone(carro)) return ICONES[carro.id].cor;
   let soma = 0;
   for (const letra of carro.id) soma = (soma * 31 + letra.charCodeAt(0)) % 9973;
@@ -718,4 +719,14 @@ export function corDoCarro(carro: Carro): string {
 
 export function desenhoDoCarro(carro: Carro): Desenho {
   return ICONES[carro.id] ?? DESENHOS_CATEGORIA[carro.categoria];
+}
+
+/** Cores da lataria e do teto, conforme o estado do desenho. */
+export function coresDoDesenho(carro: Carro, estado: EstadoDoDesenho) {
+  switch (estado) {
+    case EstadoDoDesenho.Normal:
+      return { lataria: corDoCarro(carro), teto: CorDaPeca.Teto };
+    case EstadoDoDesenho.Apagado:
+      return { lataria: CorApagada.Lataria, teto: CorApagada.Teto };
+  }
 }

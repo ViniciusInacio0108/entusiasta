@@ -3,9 +3,9 @@
 import { useState } from "react";
 import type { Carro } from "@/lib/carros";
 import { compartilhar } from "@/lib/compartilhar";
-import { Marca, NomeDoIcone } from "@/lib/enums";
+import { Marca, NomeDoIcone, TamanhoDaPlaca } from "@/lib/enums";
 import {
-  avisoDoCompartilhamento,
+  AVISO_DO_COMPARTILHAMENTO,
   textoParaCompartilhar,
   type ResultadoDoDia,
 } from "@/regras/resultado";
@@ -28,7 +28,7 @@ export function Resultado({
 
   async function aoCompartilhar() {
     const texto = textoParaCompartilhar(resultado, window.location.origin);
-    setAviso(avisoDoCompartilhamento(await compartilhar(texto)));
+    setAviso(AVISO_DO_COMPARTILHAMENTO[await compartilhar(texto)]);
   }
 
   return (
@@ -43,15 +43,15 @@ export function Resultado({
         </h1>
         <div className="absolute inset-x-0 bottom-0 h-[62px] bg-tinta" />
         <div className="absolute inset-x-0 bottom-[26px] mx-auto w-[min(87%,42dvh,340px)]">
-          <DesenhoCarro carro={carro} apagado={!acertou} />
+          <DesenhoCarro carro={carro} estado={resultado.estadoDoDesenho} />
         </div>
       </header>
 
       <div className="relative -mt-5 px-4">
         <Placa
-          grande
+          tamanho={TamanhoDaPlaca.Grande}
           letras={carro.letras}
-          tamanho={carro.letras.length}
+          quantidade={carro.letras.length}
           marcas={
             acertou ? Array.from(carro.letras, () => Marca.Certa) : undefined
           }

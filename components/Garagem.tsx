@@ -1,4 +1,4 @@
-import { NomeDoIcone } from "@/lib/enums";
+import { NomeDoIcone, TipoDePlaca } from "@/lib/enums";
 import type {
   CarroNaGaragem,
   Carteira as DadosDaCarteira,
@@ -10,7 +10,7 @@ import { Icone } from "./Icones";
 function Campo({ titulo, valor }: { titulo: string; valor: string }) {
   return (
     <div className="font-placa">
-      <dt className="text-sm leading-4 font-medium text-[#1d4a36]">{titulo}</dt>
+      <dt className="text-sm leading-4 font-medium text-carteira-titulo">{titulo}</dt>
       <dd className="text-[21px] leading-[23px] font-bold">{valor}</dd>
     </div>
   );
@@ -18,12 +18,12 @@ function Campo({ titulo, valor }: { titulo: string; valor: string }) {
 
 function Carteira({ carteira }: { carteira: DadosDaCarteira }) {
   return (
-    <section className="overflow-hidden rounded-xl bg-[#bfe0cc]">
-      <h2 className="bg-[#14553a] px-3.5 py-1.5 font-placa text-lg font-bold text-white">
+    <section className="overflow-hidden rounded-xl bg-carteira">
+      <h2 className="bg-carteira-escura px-3.5 py-1.5 font-placa text-lg font-bold text-white">
         Carteira de motorista
       </h2>
       <div className="flex gap-3.5 px-3.5 pt-3 pb-3.5">
-        <div className="flex w-[92px] shrink-0 items-center justify-center rounded-md bg-[#eaf6ee] text-[#14553a]">
+        <div className="flex w-[92px] shrink-0 items-center justify-center rounded-md bg-carteira-clara text-carteira-escura">
           {carteira.ultimoCarro ? (
             <DesenhoCarro carro={carteira.ultimoCarro} />
           ) : (
@@ -37,9 +37,9 @@ function Carteira({ carteira }: { carteira: DadosDaCarteira }) {
             <Campo titulo="Dias jogados" valor={carteira.diasJogados} />
             <Campo titulo="Maior sequência" valor={carteira.maiorSequencia} />
           </dl>
-          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-[#8fc3a4]">
+          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-carteira-barra">
             <div
-              className="h-full bg-[#14553a]"
+              className="h-full bg-carteira-escura"
               style={{ width: `${carteira.avanco}%` }}
             />
           </div>
@@ -52,20 +52,30 @@ function Carteira({ carteira }: { carteira: DadosDaCarteira }) {
   );
 }
 
-function Vaga({ carro, icone, faixa }: CarroNaGaragem) {
-  const placa = carro.classico
-    ? "bg-[#14171a] text-[#d5dadf]"
-    : "bg-white text-tinta";
-  const borda = icone
-    ? "border-ouro"
-    : carro.classico
-      ? "border-[#7b858e]"
-      : "border-tinta";
-  const corDaFaixa = icone
-    ? "bg-ouro text-tinta"
-    : carro.classico
-      ? ""
-      : "bg-azul text-white";
+const ESTILO_DA_PLACA: Record<
+  TipoDePlaca,
+  { placa: string; borda: string; faixa: string }
+> = {
+  [TipoDePlaca.Comum]: {
+    placa: "bg-white text-tinta",
+    borda: "border-tinta",
+    faixa: "bg-azul text-white",
+  },
+  [TipoDePlaca.Colecao]: {
+    placa: "bg-colecao text-colecao-letra",
+    borda: "border-colecao-borda",
+    faixa: "",
+  },
+};
+
+/** Ícones mantêm a cor da placa e ganham borda e faixa douradas. */
+const DESTAQUE_DO_ICONE = {
+  borda: "border-ouro",
+  faixa: "bg-ouro text-tinta",
+};
+
+function Vaga({ carro, icone, placa, faixa }: CarroNaGaragem) {
+  const estilo = { ...ESTILO_DA_PLACA[placa], ...(icone && DESTAQUE_DO_ICONE) };
   const fonte =
     carro.letras.length > 9
       ? "text-[21px]"
@@ -77,9 +87,9 @@ function Vaga({ carro, icone, faixa }: CarroNaGaragem) {
     <li className="flex flex-col gap-0.5">
       <DesenhoCarro carro={carro} />
       <div
-        className={`h-12 overflow-hidden rounded-md border-2 text-center font-placa font-bold ${placa} ${borda}`}
+        className={`h-12 overflow-hidden rounded-md border-2 text-center font-placa font-bold ${estilo.placa} ${estilo.borda}`}
       >
-        <div className={`h-4 text-[13px] leading-[17px] font-semibold ${corDaFaixa}`}>
+        <div className={`h-4 text-[13px] leading-[17px] font-semibold ${estilo.faixa}`}>
           {faixa}
         </div>
         <div className={`leading-[27px] tracking-[.03em] ${fonte}`}>

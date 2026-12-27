@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CARROS } from "@/lib/carros";
-import { Conquista, Nivel } from "@/lib/enums";
+import { Conquista, Nivel, TipoDePlaca } from "@/lib/enums";
 import { montarGaragem, nivelDaCarteira } from "@/regras/garagem";
 import { PROGRESSO_INICIAL, type Progresso } from "@/regras/progresso";
 
@@ -34,9 +34,9 @@ describe("garagem", () => {
         { id: "uno", dia: 1, tentativa: 2 },
       ],
     });
-    expect(carros.map(({ icone, faixa }) => [icone, faixa])).toEqual([
-      [true, "Ícone"],
-      [false, "Hatch"],
+    expect(carros.map(({ icone, placa, faixa }) => [icone, placa, faixa])).toEqual([
+      [true, TipoDePlaca.Colecao, "Ícone"],
+      [false, TipoDePlaca.Comum, "Hatch"],
     ]);
   });
 

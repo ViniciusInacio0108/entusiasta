@@ -6,7 +6,7 @@ const LINHAS = ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
 const CORES: Record<Marca, string> = {
   [Marca.Certa]: "bg-verde text-white",
   [Marca.Fora]: "bg-ouro text-tinta",
-  [Marca.Ausente]: "bg-[#a3adb6] text-[#2b343d]",
+  [Marca.Ausente]: "bg-tecla-usada text-tecla-usada-letra",
 };
 
 const BASE =

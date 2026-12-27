@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
+import { COR_DO_NAVEGADOR } from "@/lib/cores";
 import "./globals.css";
 
 const barlow = Barlow({
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#dde2e6",
+  themeColor: COR_DO_NAVEGADOR,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

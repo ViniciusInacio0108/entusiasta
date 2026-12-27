@@ -1,6 +1,6 @@
 import { carroPorId, TOTAL_DE_CARROS, type Carro } from "@/lib/carros";
 import { ehIcone } from "@/lib/desenhos";
-import { Categoria, Conquista, Nivel } from "@/lib/enums";
+import { Categoria, Conquista, Nivel, TipoDePlaca } from "@/lib/enums";
 import { plural } from "@/lib/plural";
 import { diasSeguidosAte, type Progresso } from "./progresso";
 
@@ -79,7 +79,12 @@ function montarCarteira(
   };
 }
 
-export type CarroNaGaragem = { carro: Carro; icone: boolean; faixa: string };
+export type CarroNaGaragem = {
+  carro: Carro;
+  icone: boolean;
+  placa: TipoDePlaca;
+  faixa: string;
+};
 
 /** Tudo o que a página da garagem mostra. */
 export function montarGaragem(progresso: Progresso, dia: number) {
@@ -94,6 +99,7 @@ export function montarGaragem(progresso: Progresso, dia: number) {
       return {
         carro,
         icone,
+        placa: carro.classico ? TipoDePlaca.Colecao : TipoDePlaca.Comum,
         faixa: icone ? "Ícone" : NOME_DA_CATEGORIA[carro.categoria],
       };
     }),
