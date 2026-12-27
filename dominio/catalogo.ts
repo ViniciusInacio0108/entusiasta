@@ -1,4 +1,5 @@
 import type { Carro } from "./carro";
+import { letrasDoNome } from "./nome";
 
 /** O que vem de fora: do arquivo, do banco ou de um backend. */
 export type DadosDoCatalogo = {
@@ -8,6 +9,8 @@ export type DadosDoCatalogo = {
    * os dias que já passaram.
    */
   calendario: string[];
+  /** Carros que nunca são a resposta, mas existem e valem como palpite. */
+  outrosNomes: string[];
 };
 
 export type Catalogo = {
@@ -18,9 +21,16 @@ export type Catalogo = {
 };
 
 /** Monta o catálogo. Falha logo se os dados não servirem para jogar. */
-export function criarCatalogo({ carros, calendario }: DadosDoCatalogo): Catalogo {
+export function criarCatalogo({
+  carros,
+  calendario,
+  outrosNomes,
+}: DadosDoCatalogo): Catalogo {
   const porId = new Map(carros.map((carro) => [carro.id, carro]));
-  const nomesValidos = new Set(carros.map((carro) => carro.letras));
+  const nomesValidos = new Set([
+    ...carros.map((carro) => carro.letras),
+    ...outrosNomes.map(letrasDoNome),
+  ]);
 
   const ordem = calendario.map((id) => {
     const carro = porId.get(id);

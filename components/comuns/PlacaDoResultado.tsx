@@ -1,4 +1,5 @@
 import { Marca } from "@/dominio/enums";
+import { separadoresDoNome } from "@/dominio/nome";
 import { TamanhoDaPlaca } from "@/lib/enums";
 import type { PropsDoResultado } from "../paginas";
 import { Placa } from "./Placa";
@@ -13,6 +14,7 @@ export function PlacaDoResultado({
       tamanho={TamanhoDaPlaca.Grande}
       letras={carro.letras}
       quantidade={carro.letras.length}
+      separadores={separadoresDoNome(carro.nome)}
       marcas={
         resultado.acertou
           ? Array.from(carro.letras, () => Marca.Certa)

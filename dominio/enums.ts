@@ -39,6 +39,12 @@ export enum TipoDeDica {
   Marca = "Marca",
 }
 
+/** O que separa as palavras de um nome composto. Não conta como letra. */
+export enum Separador {
+  Espaco = " ",
+  Hifen = "-",
+}
+
 /** Motivos para recusar um palpite sem gastar a chance. */
 export enum PalpiteRecusado {
   Incompleto = "incompleto",

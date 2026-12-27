@@ -1,5 +1,6 @@
 import type { Carro } from "../carro";
 import type { Catalogo } from "../catalogo";
+import { separadoresDoNome, type Separadores } from "../nome";
 import {
   EstadoDaPlaca,
   Marca,
@@ -33,6 +34,8 @@ export type LinhaDePalpite = {
 export type JogoDoDia = {
   dica: string;
   tamanho: number;
+  /** Onde o nome se divide, no caso dos compostos. */
+  separadores: Separadores;
   situacao: Situacao;
   dicas: Dica[];
   linhas: LinhaDePalpite[];
@@ -69,6 +72,7 @@ export function montarJogoDoDia(
   return {
     dica: carro.dica,
     tamanho: resposta.length,
+    separadores: separadoresDoNome(carro.nome),
     situacao,
     dicas: dicasDoCarro(carro, erros),
     linhas,

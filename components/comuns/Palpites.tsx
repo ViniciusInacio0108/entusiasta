@@ -21,6 +21,7 @@ export function Palpites({
           key={linha.atual ? `${i}-${aviso?.vez ?? 0}` : i}
           letras={linha.letras}
           quantidade={jogo.tamanho}
+          separadores={jogo.separadores}
           marcas={linha.marcas}
           faixa={linha.faixa}
           estado={linha.estado}

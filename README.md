@@ -31,6 +31,9 @@ Depois, abra http://localhost:3000.
   voltar, mova para `carros.json` e coloque o id no fim do calendário. As vans também
   precisam da categoria e do desenho, que saíram do código no mesmo commit da
   Kombi.
+- `dados/palpites.json`: outros carros que existem, separados por marca. Valem
+  como palpite e colorem as letras, mas nunca são a resposta. Para aceitar mais
+  um, basta escrever o nome aqui.
 - `dados/calendario.json`: a ordem dos carros. **Coloque carros novos no fim**,
   para não mudar os dias que já passaram.
 - `dominio/`: o jogo em si, sem interface, navegador ou banco de dados.
@@ -69,6 +72,8 @@ mentira e serve de exemplo.
 
 ## Regras
 
+- Palpite que não é um carro conhecido não gasta a chance.
+- Nomes compostos mostram onde fica o espaço ou o hífen, que não conta como letra.
 - O dia vira à meia-noite de Brasília.
 - Os dias seguidos contam mesmo quando o jogador erra.
 - O estepe cobre um dia sem jogar. O jogador começa com um e ganha outro a cada

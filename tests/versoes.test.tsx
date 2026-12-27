@@ -10,7 +10,7 @@ import { simularTela } from "./tela";
 
 const servicos: Servicos = {
   carros: {
-    carregar: async () => ({ carros: CARROS, calendario: CALENDARIO }),
+    carregar: async () => ({ carros: CARROS, calendario: CALENDARIO, outrosNomes: [] }),
   },
   progresso: {
     carregar: async () => ({ ...PROGRESSO_INICIAL, viuComoJogar: true }),
