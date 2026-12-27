@@ -53,10 +53,10 @@ describe("partida", () => {
     expect(situacaoDaPartida(Array(5).fill("FUSCA"), "KOMBI")).toBe(Situacao.Errou);
   });
 
-  it("libera uma dica por erro", () => {
+  it("libera uma dica por erro, até acabarem", () => {
     const abertas = (erros: number) =>
       dicasDoCarro(CARROS[0], erros).filter((dica) => dica.valor).length;
-    expect([0, 1, 4].map(abertas)).toEqual([0, 1, 4]);
+    expect([0, 1, 3, 4].map(abertas)).toEqual([1, 2, 4, 4]);
   });
 
   it("vale acertar na última chance", () => {
@@ -66,9 +66,9 @@ describe("partida", () => {
 
   it("libera as dicas na ordem combinada", () => {
     expect(dicasDoCarro(CARROS[0], 4).map((dica) => dica.titulo)).toEqual([
+      TipoDeDica.Carroceria,
       TipoDeDica.Decada,
       TipoDeDica.Pais,
-      TipoDeDica.Carroceria,
       TipoDeDica.Marca,
     ]);
   });
