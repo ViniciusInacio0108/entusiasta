@@ -1,8 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { lerProgresso, type Progresso } from "@/regras/progresso";
 import { numeroDoDia } from "./dia";
-import { lerProgresso, type Progresso } from "./progresso";
 
 const CHAVE = "entusiasta:progresso";
 

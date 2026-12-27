@@ -1,4 +1,4 @@
-import { plural } from "@/lib/textos";
+import { plural } from "@/lib/plural";
 
 function Contador({ numero, linhas }: { numero: number; linhas: string[] }) {
   return (

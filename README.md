@@ -29,9 +29,15 @@ Depois, abra http://localhost:3000.
   "Carros do jogo de letras".
 - `dados/calendario.json`: a ordem dos carros. **Coloque carros novos no fim**,
   para não mudar os dias que já passaram.
+- `regras/`: as regras de negócio, sem nada de interface. Cada página tem o seu
+  arquivo: `como-jogar.ts`, `jogo-do-dia.ts`, `resultado.ts` e `garagem.ts`. O que
+  elas têm em comum fica em `partida.ts` e `progresso.ts`.
+- `components/`: a interface. Recebe os dados prontos e só desenha.
+- `hooks/useDesafio.ts`: liga as regras ao que a pessoa digita e toca.
+- `lib/enums.ts`: todos os enums.
 - `lib/dia.ts`: `DIA_INICIAL` é a data do desafio nº 1. Ajuste no lançamento.
-- `lib/jogo.ts` e `lib/progresso.ts`: as regras.
 - `lib/desenhos.ts`: um desenho por categoria e os 20 ícones personalizados.
+- `tests/`: os testes.
 
 ## Regras
 

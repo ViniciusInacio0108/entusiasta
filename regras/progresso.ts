@@ -1,5 +1,6 @@
-import { CARROS, carroDoDia, carroPorId } from "./carros";
-import { situacaoDaPartida } from "./jogo";
+import { carroDoDia, carroPorId } from "@/lib/carros";
+import { Situacao } from "@/lib/enums";
+import { situacaoDaPartida } from "./partida";
 
 export type CarroGanho = { id: string; dia: number; tentativa: number };
 
@@ -58,14 +59,17 @@ export function registrarPalpite(
 ): Progresso {
   const carro = carroDoDia(dia);
   const anteriores = palpitesDoDia(progresso, dia);
-  if (situacaoDaPartida(anteriores, carro.letras) !== "jogando") {
+  if (situacaoDaPartida(anteriores, carro.letras) !== Situacao.Jogando) {
     return progresso;
   }
 
   const palpites = [...anteriores, palpite];
   const novo: Progresso = { ...progresso, partida: { dia, palpites } };
   const situacao = situacaoDaPartida(palpites, carro.letras);
-  if (situacao === "jogando") return novo;
+  if (situacao === Situacao.Jogando) return novo;
+
+  // Relógio atrasado: um dia que já passou não conta de novo.
+  if (progresso.ultimoDia !== null && dia <= progresso.ultimoDia) return novo;
 
   const continua = sequenciaContinua(progresso, dia);
   const usouEstepe = continua && dia - (progresso.ultimoDia ?? dia) === 2;
@@ -78,7 +82,7 @@ export function registrarPalpite(
     novo.estepes = Math.min(MAXIMO_DE_ESTEPES, novo.estepes + 1);
   }
 
-  if (situacao === "acertou") {
+  if (situacao === Situacao.Acertou) {
     novo.acertosSeguidos = progresso.acertosSeguidos + 1;
     novo.recordeAcertos = Math.max(
       progresso.recordeAcertos,
@@ -95,29 +99,6 @@ export function registrarPalpite(
   }
 
   return novo;
-}
-
-export const NIVEIS = [
-  { nome: "Aprendiz", carros: 0 },
-  { nome: "Motorista", carros: 5 },
-  { nome: "Piloto", carros: 20 },
-  { nome: "Lenda", carros: 60 },
-];
-
-export function nivelDaCarteira(carros: number) {
-  const indice = NIVEIS.findLastIndex((nivel) => carros >= nivel.carros);
-  return { atual: NIVEIS[indice], proximo: NIVEIS[indice + 1] ?? null };
-}
-
-export function conquistas(progresso: Progresso) {
-  return [
-    { nome: "7 dias seguidos", ganhou: progresso.recordeDias >= 7 },
-    {
-      nome: "Acertou de primeira",
-      ganhou: progresso.garagem.some((ganho) => ganho.tentativa === 1),
-    },
-    { nome: "30 dias seguidos", ganhou: progresso.recordeDias >= 30 },
-  ];
 }
 
 const contagem = (valor: unknown): number =>
@@ -160,5 +141,3 @@ export function lerProgresso(texto: string | null): Progresso {
     return PROGRESSO_INICIAL;
   }
 }
-
-export const TOTAL_DE_CARROS = CARROS.length;

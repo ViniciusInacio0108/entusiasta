@@ -2,52 +2,34 @@
 
 import { useState } from "react";
 import type { Carro } from "@/lib/carros";
-import { TOTAL_DE_CARROS } from "@/lib/progresso";
+import { compartilhar } from "@/lib/compartilhar";
+import { Marca, NomeDoIcone } from "@/lib/enums";
 import {
-  linhasDeEmoji,
-  resumoDoResultado,
+  avisoDoCompartilhamento,
   textoParaCompartilhar,
-  type Resultado as DadosDoResultado,
-} from "@/lib/textos";
-import { DesenhoCarro, ehIcone } from "./DesenhoCarro";
+  type ResultadoDoDia,
+} from "@/regras/resultado";
+import { DesenhoCarro } from "./DesenhoCarro";
 import { Icone } from "./Icones";
 import { Placa } from "./Placa";
 import { Sequencias } from "./Sequencias";
 
-async function compartilhar(texto: string): Promise<string | null> {
-  const noCelular = window.matchMedia("(pointer: coarse)").matches;
-  if (noCelular && navigator.share) {
-    try {
-      await navigator.share({ text: texto });
-      return null;
-    } catch (erro) {
-      if (erro instanceof DOMException && erro.name === "AbortError") {
-        return null;
-      }
-    }
-  }
-  try {
-    await navigator.clipboard.writeText(texto);
-    return "Resultado copiado. É só colar na conversa.";
-  } catch {
-    return "Não deu para copiar neste navegador.";
-  }
-}
-
 export function Resultado({
   carro,
-  dados,
-  carrosNaGaragem,
+  resultado,
   aoVerGaragem,
 }: {
   carro: Carro;
-  dados: DadosDoResultado;
-  carrosNaGaragem: number;
+  resultado: ResultadoDoDia;
   aoVerGaragem: () => void;
 }) {
   const [aviso, setAviso] = useState<string | null>(null);
-  const acertou = dados.palpites.includes(carro.letras);
-  const tentativa = dados.palpites.length;
+  const { acertou } = resultado;
+
+  async function aoCompartilhar() {
+    const texto = textoParaCompartilhar(resultado, window.location.origin);
+    setAviso(avisoDoCompartilhamento(await compartilhar(texto)));
+  }
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-[480px] flex-col">
@@ -57,11 +39,7 @@ export function Resultado({
         }`}
       >
         <h1 className="font-placa text-[42px] leading-[44px] font-bold">
-          {!acertou
-            ? "Não foi dessa vez"
-            : tentativa === 1
-              ? "Acertou de primeira!"
-              : `Acertou na ${tentativa}ª chance`}
+          {resultado.titulo}
         </h1>
         <div className="absolute inset-x-0 bottom-0 h-[62px] bg-tinta" />
         <div className="absolute inset-x-0 bottom-[26px] mx-auto w-[min(87%,42dvh,340px)]">
@@ -75,13 +53,9 @@ export function Resultado({
           letras={carro.letras}
           tamanho={carro.letras.length}
           marcas={
-            acertou ? Array.from(carro.letras, () => "certa" as const) : undefined
+            acertou ? Array.from(carro.letras, () => Marca.Certa) : undefined
           }
-          faixa={
-            acertou
-              ? `${carro.marca.toUpperCase()} · ${carro.ano}`
-              : "O CARRO ERA"
-          }
+          faixa={resultado.faixa}
         />
       </div>
 
@@ -92,20 +66,18 @@ export function Resultado({
         {acertou && (
           <p className="flex items-center justify-between gap-3 font-placa text-[19px] leading-6 font-semibold">
             <span>
-              {ehIcone(carro) && (
+              {resultado.icone && (
                 <span className="mr-2 rounded bg-ouro px-2 py-0.5">Ícone</span>
               )}
-              {carro.nome} está na sua garagem
+              {resultado.naGaragem}
             </span>
-            <span className="shrink-0">
-              {carrosNaGaragem} de {TOTAL_DE_CARROS}
-            </span>
+            <span className="shrink-0">{resultado.contagemDaGaragem}</span>
           </p>
         )}
         <div>
           <Sequencias
-            dias={dados.diasSeguidos}
-            recordeAcertos={dados.recordeAcertos}
+            dias={resultado.diasSeguidos}
+            recordeAcertos={resultado.recordeAcertos}
           />
           {!acertou && (
             <p className="mt-2 text-[15px] leading-5 font-medium">
@@ -115,7 +87,7 @@ export function Resultado({
         </div>
         <div className="flex items-center justify-between gap-3 rounded-lg bg-white px-4 py-3 font-placa text-[17px] leading-[23px] font-semibold">
           <p>
-            {resumoDoResultado(dados).map((linha) => (
+            {resultado.resumo.map((linha) => (
               <span key={linha} className="block">
                 {linha}
               </span>
@@ -127,7 +99,7 @@ export function Resultado({
               carro.letras.length > 7 ? "text-[11px] leading-[14px]" : "text-lg leading-[22px]"
             }`}
           >
-            {linhasDeEmoji(dados.palpites, carro.letras).map((linha, i) => (
+            {resultado.emojis.map((linha, i) => (
               <span key={i} className="block">
                 {linha}
               </span>
@@ -140,16 +112,10 @@ export function Resultado({
           </p>
           <button
             type="button"
-            onClick={async () =>
-              setAviso(
-                await compartilhar(
-                  textoParaCompartilhar(dados, window.location.origin),
-                ),
-              )
-            }
+            onClick={aoCompartilhar}
             className="flex h-[54px] items-center justify-center gap-2.5 rounded-lg bg-azul font-placa text-2xl font-bold text-white"
           >
-            <Icone nome="compartilhar" tamanho={22} />
+            <Icone nome={NomeDoIcone.Compartilhar} tamanho={22} />
             Compartilhar resultado
           </button>
           <button

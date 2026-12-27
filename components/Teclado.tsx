@@ -1,12 +1,12 @@
-import type { Marca } from "@/lib/jogo";
+import { Marca, NomeDoIcone } from "@/lib/enums";
 import { Icone } from "./Icones";
 
 const LINHAS = ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
 
 const CORES: Record<Marca, string> = {
-  certa: "bg-verde text-white",
-  fora: "bg-ouro text-tinta",
-  ausente: "bg-[#a3adb6] text-[#2b343d]",
+  [Marca.Certa]: "bg-verde text-white",
+  [Marca.Fora]: "bg-ouro text-tinta",
+  [Marca.Ausente]: "bg-[#a3adb6] text-[#2b343d]",
 };
 
 const BASE =
@@ -34,7 +34,7 @@ export function Teclado({
               onClick={aoApagar}
               className={`${BASE} w-[52px] bg-white`}
             >
-              <Icone nome="apagar" tamanho={22} />
+              <Icone nome={NomeDoIcone.Apagar} tamanho={22} />
             </button>
           )}
           {Array.from(linha, (letra) => (

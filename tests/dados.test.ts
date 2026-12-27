@@ -1,0 +1,87 @@
+import { describe, expect, it } from "vitest";
+import calendario from "@/dados/calendario.json";
+import { CARROS, carroDoDia, carroPorId, estaNaLista, TOTAL_DE_CARROS } from "@/lib/carros";
+import { corDoCarro, desenhoDoCarro, DESENHOS_CATEGORIA, ehIcone, ICONES } from "@/lib/desenhos";
+import { DIA_INICIAL, numeroDoDia } from "@/lib/dia";
+import { Categoria } from "@/lib/enums";
+
+describe("dados", () => {
+  it("só coloca no calendário carros conferidos, sem repetir", () => {
+    expect(new Set(calendario).size).toBe(calendario.length);
+    for (const id of calendario) expect(carroPorId(id)?.conferido).toBe(true);
+  });
+
+  it("não tem dois carros com o mesmo nome na placa", () => {
+    expect(new Set(CARROS.map((carro) => carro.letras)).size).toBe(CARROS.length);
+    for (const carro of CARROS) expect(carro.letras).toMatch(/^[A-Z0-9]{3,12}$/);
+  });
+
+  it("só usa categorias que existem no enum", () => {
+    const categorias = Object.values(Categoria);
+    for (const carro of CARROS) expect(categorias).toContain(carro.categoria);
+  });
+
+  it("todo ícone existe na lista", () => {
+    for (const id of Object.keys(ICONES)) expect(carroPorId(id)).toBeDefined();
+  });
+});
+
+describe("carros", () => {
+  it("recomeça o calendário quando ele acaba", () => {
+    expect(carroDoDia(calendario.length + 1)).toBe(carroDoDia(1));
+    expect(carroDoDia(0)).toBe(carroDoDia(calendario.length));
+  });
+
+  it("reconhece só nomes da lista", () => {
+    expect(estaNaLista("KOMBI")).toBe(true);
+    expect(estaNaLista("Kombi")).toBe(false);
+    expect(estaNaLista("ZZZZZ")).toBe(false);
+    expect(TOTAL_DE_CARROS).toBe(CARROS.length);
+  });
+
+  it("todo carro tem dica, curiosidade e as quatro dicas extras", () => {
+    for (const carro of CARROS) {
+      const { dica, curiosidade, decada, pais, carroceria, marca } = carro;
+      const textos = [dica, curiosidade, decada, pais, carroceria, marca];
+      expect(textos.every((texto) => texto.trim())).toBe(true);
+    }
+  });
+
+  it("a dica inicial não entrega o nome", () => {
+    for (const carro of CARROS) {
+      const palavras = carro.dica
+        .normalize("NFD")
+        .toUpperCase()
+        .split(/[^A-Z0-9]+/);
+      expect(palavras).not.toContain(carro.letras);
+    }
+  });
+});
+
+describe("desenhos", () => {
+  it("ícone usa desenho e cor próprios", () => {
+    const skyline = carroPorId("skyline")!;
+    expect(ehIcone(skyline)).toBe(true);
+    expect(desenhoDoCarro(skyline)).toBe(ICONES.skyline);
+    expect(corDoCarro(skyline)).toBe(ICONES.skyline.cor);
+  });
+
+  it("os outros usam o desenho da categoria, com cor fixa", () => {
+    const uno = carroPorId("uno")!;
+    expect(ehIcone(uno)).toBe(false);
+    expect(desenhoDoCarro(uno)).toBe(DESENHOS_CATEGORIA[Categoria.Hatch]);
+    expect(corDoCarro(uno)).toBe(corDoCarro({ ...uno }));
+  });
+});
+
+describe("dia", () => {
+  it("vira à meia-noite de Brasília", () => {
+    expect(numeroDoDia(new Date("2026-12-28T02:59:00Z"))).toBe(1);
+    expect(numeroDoDia(new Date("2026-12-28T03:00:00Z"))).toBe(2);
+  });
+
+  it("começa no desafio nº 1 e conta certo na virada do ano", () => {
+    expect(numeroDoDia(new Date(`${DIA_INICIAL}T12:00:00-03:00`))).toBe(1);
+    expect(numeroDoDia(new Date("2027-01-01T12:00:00-03:00"))).toBe(6);
+  });
+});

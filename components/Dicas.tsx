@@ -1,4 +1,5 @@
-import type { Dica } from "@/lib/jogo";
+import { NomeDoIcone } from "@/lib/enums";
+import type { Dica } from "@/regras/partida";
 import { Icone } from "./Icones";
 
 export function Dicas({ dicas }: { dicas: Dica[] }) {
@@ -21,7 +22,7 @@ export function Dicas({ dicas }: { dicas: Dica[] }) {
           >
             {valor ?? (
               <>
-                <Icone nome="cadeado" tamanho={18} />
+                <Icone nome={NomeDoIcone.Cadeado} tamanho={18} />
                 <span className="sr-only">Ainda fechada</span>
               </>
             )}

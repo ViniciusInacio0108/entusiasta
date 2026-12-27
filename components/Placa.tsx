@@ -1,15 +1,15 @@
-import type { Marca } from "@/lib/jogo";
+import { Marca } from "@/lib/enums";
 
 const CORES: Record<Marca, string> = {
-  certa: "bg-verde text-white",
-  fora: "bg-ouro text-tinta",
-  ausente: "bg-chumbo text-white",
+  [Marca.Certa]: "bg-verde text-white",
+  [Marca.Fora]: "bg-ouro text-tinta",
+  [Marca.Ausente]: "bg-chumbo text-white",
 };
 
 const DESCRICAO: Record<Marca, string> = {
-  certa: "no lugar certo",
-  fora: "em outro lugar",
-  ausente: "não tem",
+  [Marca.Certa]: "no lugar certo",
+  [Marca.Fora]: "em outro lugar",
+  [Marca.Ausente]: "não tem",
 };
 
 /** Uma placa de carro com um nome. Estica conforme o número de letras. */

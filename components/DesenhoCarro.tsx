@@ -1,28 +1,7 @@
 import type { Carro } from "@/lib/carros";
-import { DESENHOS_CATEGORIA, ICONES } from "@/lib/desenhos";
-
-const CORES = [
-  "#e4572e",
-  "#f2b705",
-  "#f2f4f5",
-  "#e05263",
-  "#5ba4e6",
-  "#6fbf8b",
-  "#d9a066",
-  "#4fb3a9",
-];
+import { corDoCarro, desenhoDoCarro } from "@/lib/desenhos";
 
 const CHAO = 80.5;
-
-export function ehIcone(carro: Carro): boolean {
-  return carro.id in ICONES;
-}
-
-function corDoCarro(id: string): string {
-  let soma = 0;
-  for (const letra of id) soma = (soma * 31 + letra.charCodeAt(0)) % 9973;
-  return CORES[soma % CORES.length];
-}
 
 export function DesenhoCarro({
   carro,
@@ -32,9 +11,8 @@ export function DesenhoCarro({
   /** Versão em cinza, para quando a pessoa não acertou. */
   apagado?: boolean;
 }) {
-  const icone = ICONES[carro.id];
-  const desenho = icone ?? DESENHOS_CATEGORIA[carro.categoria];
-  const cor = apagado ? "#8a949d" : (icone?.cor ?? corDoCarro(carro.id));
+  const desenho = desenhoDoCarro(carro);
+  const cor = apagado ? "#8a949d" : corDoCarro(carro);
   const centro = CHAO - desenho.raio;
 
   return (

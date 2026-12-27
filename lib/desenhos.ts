@@ -1,4 +1,5 @@
-import type { Categoria } from "./carros";
+import type { Carro } from "./carros";
+import { Categoria } from "./enums";
 
 /** Silhueta de perfil, com a frente para a esquerda, em uma área de 200 x 90. */
 export type Desenho = {
@@ -13,7 +14,7 @@ export type Desenho = {
 
 /** Um desenho por categoria, usado pela maioria dos carros. */
 export const DESENHOS_CATEGORIA: Record<Categoria, Desenho> = {
-  "esportivo": {
+  [Categoria.Esportivo]: {
     "corpo": "M6 62 L8 54 Q10 49 22 47 L78 40 L102 27 Q106 24 114 24 L126 24 Q134 24 144 28 L178 38 Q190 41 191 47 L190 61 Q189 66 183 66 L14 67 Q6 67 6 62 Z M168 38 L171 31 L164 31 L164 27 L191 26 L191 30 L177 31 L175 39 Z",
     "janelas": [
       "M88 40 L106 29 L122 28 L124 40 Z",
@@ -34,7 +35,7 @@ export const DESENHOS_CATEGORIA: Record<Categoria, Desenho> = {
       52
     ]
   },
-  "sedan": {
+  [Categoria.Seda]: {
     "corpo": "M8 58 L10 47 Q11 42 20 41 L62 38 L82 21 Q86 17 94 17 L122 17 Q130 17 136 22 L154 37 L184 40 Q191 41 191 48 L191 60 Q190 66 184 66 L16 66 Q8 66 8 58 Z",
     "janelas": [
       "M71 37 L86 23 L104 22 L104 37 Z",
@@ -55,7 +56,7 @@ export const DESENHOS_CATEGORIA: Record<Categoria, Desenho> = {
       44
     ]
   },
-  "hatch": {
+  [Categoria.Hatch]: {
     "corpo": "M20 60 L21 48 Q22 43 32 41 L68 37 L88 19 Q92 15 100 15 L150 15 Q157 15 161 21 L173 40 Q177 44 177 50 L177 61 Q177 66 171 66 L27 66 Q20 66 20 60 Z",
     "janelas": [
       "M77 36 L92 21 L112 20 L112 36 Z",
@@ -76,7 +77,7 @@ export const DESENHOS_CATEGORIA: Record<Categoria, Desenho> = {
       45
     ]
   },
-  "suv": {
+  [Categoria.Suv]: {
     "corpo": "M10 58 L11 44 Q12 38 22 37 L56 34 L74 14 Q77 11 84 11 L172 11 Q180 11 182 18 L187 38 L188 58 Q188 64 182 64 L16 64 Q10 64 10 58 Z",
     "janelas": [
       "M65 33 L79 16 L100 16 L100 33 Z",
@@ -99,7 +100,7 @@ export const DESENHOS_CATEGORIA: Record<Categoria, Desenho> = {
       41
     ]
   },
-  "perua": {
+  [Categoria.Perua]: {
     "corpo": "M8 58 L10 47 Q11 42 20 41 L60 38 L80 20 Q84 16 92 16 L168 16 Q176 16 179 21 L190 42 L191 60 Q190 66 184 66 L16 66 Q8 66 8 58 Z",
     "janelas": [
       "M69 37 L84 21 L102 21 L102 37 Z",
@@ -122,7 +123,7 @@ export const DESENHOS_CATEGORIA: Record<Categoria, Desenho> = {
       44
     ]
   },
-  "picape": {
+  [Categoria.Picape]: {
     "corpo": "M8 58 L9 45 Q10 39 20 38 L56 36 L74 17 Q77 14 84 14 L112 14 Q119 14 120 20 L122 38 L190 38 L191 58 Q191 64 185 64 L14 64 Q8 64 8 58 Z",
     "janelas": [
       "M65 35 L79 19 L94 19 L94 35 Z",
@@ -143,7 +144,7 @@ export const DESENHOS_CATEGORIA: Record<Categoria, Desenho> = {
       42
     ]
   },
-  "conversivel": {
+  [Categoria.Conversivel]: {
     "corpo": "M8 60 L10 48 Q11 43 22 42 L78 39 L122 41 Q126 36 134 37 L182 41 Q191 42 191 49 L190 61 Q189 66 184 66 L16 66 Q8 66 8 60 Z",
     "janelas": [
       "M77 40 L97 20 L102 20 L89 40 Z",
@@ -164,7 +165,7 @@ export const DESENHOS_CATEGORIA: Record<Categoria, Desenho> = {
       45
     ]
   },
-  "jipe": {
+  [Categoria.Jipe]: {
     "corpo": "M18 56 L18 38 Q18 35 22 35 L70 34 L74 12 Q75 9 79 9 L172 9 Q177 9 177 14 L179 56 Q179 60 175 60 L22 60 Q18 60 18 56 Z",
     "janelas": [
       "M78 32 L81 15 L104 15 L104 32 Z",
@@ -188,7 +189,7 @@ export const DESENHOS_CATEGORIA: Record<Categoria, Desenho> = {
       38
     ]
   },
-  "van": {
+  [Categoria.Van]: {
     "corpo": "M12 58 L14 44 Q16 38 26 34 L52 14 Q57 10 66 10 L176 10 Q186 10 187 20 L189 58 Q189 65 183 65 L18 65 Q12 65 12 58 Z",
     "janelas": [
       "M38 33 L58 17 L74 16 L74 33 Z",
@@ -211,7 +212,7 @@ export const DESENHOS_CATEGORIA: Record<Categoria, Desenho> = {
       45
     ]
   },
-  "micro": {
+  [Categoria.Microcarro]: {
     "corpo": "M52 60 Q50 30 72 18 Q86 11 106 13 Q132 16 140 38 Q148 46 148 60 Q148 66 142 66 L58 66 Q52 66 52 60 Z",
     "janelas": [
       "M66 36 Q70 22 88 19 L96 19 L96 36 Z",
@@ -690,3 +691,31 @@ export const ICONES: Record<string, Desenho & { cor: string }> = {
     ]
   }
 };
+
+export function ehIcone(carro: Carro): boolean {
+  return carro.id in ICONES;
+}
+
+/** Cores dos carros que não são ícones, para a garagem não ficar repetida. */
+const CORES = [
+  "#e4572e",
+  "#f2b705",
+  "#f2f4f5",
+  "#e05263",
+  "#5ba4e6",
+  "#6fbf8b",
+  "#d9a066",
+  "#4fb3a9",
+];
+
+/** Ícones têm cor própria. Os outros ganham sempre a mesma cor, pelo id. */
+export function corDoCarro(carro: Carro): string {
+  if (ehIcone(carro)) return ICONES[carro.id].cor;
+  let soma = 0;
+  for (const letra of carro.id) soma = (soma * 31 + letra.charCodeAt(0)) % 9973;
+  return CORES[soma % CORES.length];
+}
+
+export function desenhoDoCarro(carro: Carro): Desenho {
+  return ICONES[carro.id] ?? DESENHOS_CATEGORIA[carro.categoria];
+}

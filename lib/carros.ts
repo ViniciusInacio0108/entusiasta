@@ -1,17 +1,6 @@
 import calendario from "@/dados/calendario.json";
 import lista from "@/dados/carros.json";
-
-export type Categoria =
-  | "esportivo"
-  | "sedan"
-  | "hatch"
-  | "suv"
-  | "perua"
-  | "picape"
-  | "conversivel"
-  | "jipe"
-  | "van"
-  | "micro";
+import type { Categoria } from "./enums";
 
 export type Carro = {
   id: string;
@@ -32,6 +21,8 @@ export type Carro = {
 };
 
 export const CARROS = lista as Carro[];
+
+export const TOTAL_DE_CARROS = CARROS.length;
 
 const porId = new Map(CARROS.map((carro) => [carro.id, carro]));
 const nomesValidos = new Set(CARROS.map((carro) => carro.letras));

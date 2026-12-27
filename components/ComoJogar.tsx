@@ -1,43 +1,5 @@
-import type { Marca } from "@/lib/jogo";
+import { EXEMPLOS } from "@/regras/como-jogar";
 import { Placa } from "./Placa";
-
-const EXEMPLOS: {
-  letras: string;
-  posicao: number;
-  marca: Marca;
-  texto: React.ReactNode;
-}[] = [
-  {
-    letras: "OPALA",
-    posicao: 0,
-    marca: "certa",
-    texto: (
-      <>
-        O <strong>O</strong> está no lugar certo.
-      </>
-    ),
-  },
-  {
-    letras: "PASSAT",
-    posicao: 5,
-    marca: "fora",
-    texto: (
-      <>
-        Tem <strong>T</strong> no nome, em outro lugar.
-      </>
-    ),
-  },
-  {
-    letras: "CORSA",
-    posicao: 0,
-    marca: "ausente",
-    texto: (
-      <>
-        Não tem <strong>C</strong> no nome.
-      </>
-    ),
-  },
-];
 
 export function ComoJogar({ aoJogar }: { aoJogar: () => void }) {
   return (
@@ -52,18 +14,16 @@ export function ComoJogar({ aoJogar }: { aoJogar: () => void }) {
         </p>
       </header>
       <div className="flex flex-1 flex-col justify-between gap-5 px-4 pt-5 pb-4">
-        {EXEMPLOS.map(({ letras, posicao, marca, texto }) => (
+        {EXEMPLOS.map(({ letras, marcas, texto }) => (
           <div key={letras}>
             <Placa
               letras={letras}
               tamanho={letras.length}
               faixa="EXEMPLO"
-              marcas={Array.from(letras, (_, i) =>
-                i === posicao ? marca : undefined,
-              )}
+              marcas={marcas}
             />
             <p className="mt-1.5 text-center text-[17px] font-medium">
-              {texto}
+              {texto.antes} <strong>{texto.letra}</strong> {texto.depois}
             </p>
           </div>
         ))}

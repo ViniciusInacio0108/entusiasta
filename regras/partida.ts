@@ -1,23 +1,22 @@
-import type { Carro } from "./carros";
+import type { Carro } from "@/lib/carros";
+import { Marca, Situacao, TipoDeDica } from "@/lib/enums";
 
 export const CHANCES = 5;
 
-export type Marca = "certa" | "fora" | "ausente";
-
 /** Compara o palpite com a resposta, letra por letra, como no Termo. */
 export function avaliar(palpite: string, resposta: string): Marca[] {
-  const marcas: Marca[] = Array.from(palpite, () => "ausente");
+  const marcas: Marca[] = Array.from(palpite, () => Marca.Ausente);
   const sobras = new Map<string, number>();
 
   for (let i = 0; i < resposta.length; i++) {
-    if (palpite[i] === resposta[i]) marcas[i] = "certa";
+    if (palpite[i] === resposta[i]) marcas[i] = Marca.Certa;
     else sobras.set(resposta[i], (sobras.get(resposta[i]) ?? 0) + 1);
   }
 
   for (let i = 0; i < palpite.length; i++) {
     const restam = sobras.get(palpite[i]) ?? 0;
-    if (marcas[i] === "ausente" && restam > 0) {
-      marcas[i] = "fora";
+    if (marcas[i] === Marca.Ausente && restam > 0) {
+      marcas[i] = Marca.Fora;
       sobras.set(palpite[i], restam - 1);
     }
   }
@@ -25,7 +24,11 @@ export function avaliar(palpite: string, resposta: string): Marca[] {
   return marcas;
 }
 
-const FORCA: Record<Marca, number> = { ausente: 0, fora: 1, certa: 2 };
+const FORCA: Record<Marca, number> = {
+  [Marca.Ausente]: 0,
+  [Marca.Fora]: 1,
+  [Marca.Certa]: 2,
+};
 
 /** Melhor resultado de cada letra já usada, para colorir o teclado. */
 export function marcasDoTeclado(
@@ -43,25 +46,23 @@ export function marcasDoTeclado(
   return teclas;
 }
 
-export type Situacao = "jogando" | "acertou" | "errou";
-
 export function situacaoDaPartida(
   palpites: string[],
   resposta: string,
 ): Situacao {
-  if (palpites.includes(resposta)) return "acertou";
-  return palpites.length >= CHANCES ? "errou" : "jogando";
+  if (palpites.includes(resposta)) return Situacao.Acertou;
+  return palpites.length >= CHANCES ? Situacao.Errou : Situacao.Jogando;
 }
 
-export type Dica = { titulo: string; valor: string | null };
+export type Dica = { titulo: TipoDeDica; valor: string | null };
 
 /** Cada erro libera mais uma dica, nesta ordem. */
 export function dicasDoCarro(carro: Carro, erros: number): Dica[] {
-  const dicas: [string, string][] = [
-    ["Década", carro.decada],
-    ["País", carro.pais],
-    ["Carroceria", carro.carroceria],
-    ["Marca", carro.marca],
+  const dicas: [TipoDeDica, string][] = [
+    [TipoDeDica.Decada, carro.decada],
+    [TipoDeDica.Pais, carro.pais],
+    [TipoDeDica.Carroceria, carro.carroceria],
+    [TipoDeDica.Marca, carro.marca],
   ];
   return dicas.map(([titulo, valor], i) => ({
     titulo,
