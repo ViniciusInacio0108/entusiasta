@@ -10,6 +10,7 @@ import { useDados } from "@/hooks/useDados";
 import { useDesafio } from "@/hooks/useDesafio";
 import { useDia } from "@/hooks/useDia";
 import { Abertura } from "./Abertura";
+import { Cabecalho } from "./Cabecalho";
 import { ComoJogar } from "./ComoJogar";
 import { Garagem } from "./Garagem";
 import { JogoDoDia } from "./JogoDoDia";
@@ -60,26 +61,27 @@ function Desafio({
     catalogo,
   });
 
-  switch (tela) {
-    case Tela.ComoJogar:
-      return <ComoJogar aoJogar={() => irPara(Tela.Jogo)} />;
-    case Tela.Garagem:
-      return (
-        <Garagem
-          garagem={montarGaragem(progresso, dia, catalogo)}
-          aoVoltar={() => irPara(Tela.Jogo)}
-        />
-      );
-    case Tela.Resultado:
-      return (
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <Cabecalho tela={tela} aoNavegar={irPara} />
+      {tela === Tela.ComoJogar && (
+        <ComoJogar aoJogar={() => irPara(Tela.Jogo)} />
+      )}
+      {tela === Tela.Jogo && <JogoDoDia {...desafio} />}
+      {tela === Tela.Resultado && (
         <Resultado
           carro={carro}
           resultado={montarResultado(progresso, dia, carro, catalogo)}
           compartilhar={compartilhar}
           aoVerGaragem={() => irPara(Tela.Garagem)}
         />
-      );
-    case Tela.Jogo:
-      return <JogoDoDia {...desafio} aoNavegar={irPara} />;
-  }
+      )}
+      {tela === Tela.Garagem && (
+        <Garagem
+          garagem={montarGaragem(progresso, dia, catalogo)}
+          aoVoltar={() => irPara(Tela.Jogo)}
+        />
+      )}
+    </div>
+  );
 }

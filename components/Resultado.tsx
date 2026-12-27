@@ -35,35 +35,37 @@ export function Resultado({
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-[480px] flex-col">
-      <header
-        className={`relative h-[clamp(250px,38dvh,322px)] px-5 pt-7 text-white ${
-          acertou ? "bg-azul" : "bg-asfalto"
-        }`}
-      >
-        <h1 className="font-placa text-[42px] leading-[44px] font-bold">
-          {resultado.titulo}
-        </h1>
-        <div className="absolute inset-x-0 bottom-0 h-[62px] bg-tinta" />
-        <div className="absolute inset-x-0 bottom-[26px] mx-auto w-[min(87%,42dvh,340px)]">
-          <DesenhoCarro carro={carro} estado={resultado.estadoDoDesenho} />
-        </div>
-      </header>
+    <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col lg:grid lg:max-w-none lg:grid-cols-[11fr_10fr]">
+      <div className="lg:relative">
+        <header
+          className={`relative h-[clamp(250px,38dvh,322px)] px-5 pt-7 text-white lg:h-full lg:px-8 lg:pt-10 ${
+            acertou ? "bg-azul" : "bg-asfalto"
+          }`}
+        >
+          <h1 className="font-placa text-[42px] leading-[44px] font-bold lg:text-center lg:text-[clamp(56px,5vw,84px)] lg:leading-none">
+            {resultado.titulo}
+          </h1>
+          <div className="absolute inset-x-0 bottom-0 h-[62px] bg-tinta lg:h-[200px]" />
+          <div className="absolute inset-x-0 bottom-[26px] mx-auto w-[min(87%,42dvh,340px)] lg:bottom-[142px] lg:w-[min(84%,90dvh)]">
+            <DesenhoCarro carro={carro} estado={resultado.estadoDoDesenho} />
+          </div>
+        </header>
 
-      <div className="relative -mt-5 px-4">
-        <Placa
-          tamanho={TamanhoDaPlaca.Grande}
-          letras={carro.letras}
-          quantidade={carro.letras.length}
-          marcas={
-            acertou ? Array.from(carro.letras, () => Marca.Certa) : undefined
-          }
-          faixa={resultado.faixa}
-        />
+        <div className="relative -mt-5 px-4 lg:absolute lg:inset-x-0 lg:bottom-9 lg:mt-0">
+          <Placa
+            tamanho={TamanhoDaPlaca.Grande}
+            letras={carro.letras}
+            quantidade={carro.letras.length}
+            marcas={
+              acertou ? Array.from(carro.letras, () => Marca.Certa) : undefined
+            }
+            faixa={resultado.faixa}
+          />
+        </div>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between gap-3.5 px-4 pt-3.5 pb-4">
-        <p className="text-lg leading-[25px] font-semibold text-pretty">
+      <div className="ampliar flex flex-1 flex-col justify-between gap-3.5 px-4 pt-3.5 pb-4 lg:mx-auto lg:w-full lg:max-w-[560px] lg:justify-center lg:gap-[clamp(14px,2.8dvh,28px)] lg:py-6">
+        <p className="text-lg leading-[25px] font-semibold text-pretty lg:text-[26px] lg:leading-[35px]">
           {carro.curiosidade}
         </p>
         {acertou && (

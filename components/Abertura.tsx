@@ -7,11 +7,11 @@ export function Abertura({
   aoTentarDeNovo: () => void;
 }) {
   return (
-    <main className="mx-auto max-w-[480px] px-4 py-3">
-      <h1 className="font-placa text-[26px] font-bold">Entusiasta</h1>
+    <main className="mx-auto max-w-[480px] px-4 py-3 lg:max-w-none lg:px-8">
+      <h1 className="font-placa text-[26px] font-bold lg:text-[32px]">Entusiasta</h1>
       <p className="font-medium">Um carro por dia, uma dica e 5 chances.</p>
       {falhou && (
-        <div role="alert" className="mt-6">
+        <div role="alert" className="mt-6 lg:mx-auto lg:mt-[20dvh] lg:max-w-[480px]">
           <p className="text-lg font-semibold">
             Não deu para carregar o carro de hoje.
           </p>

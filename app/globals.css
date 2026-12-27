@@ -39,6 +39,13 @@ button {
   outline-offset: 2px;
 }
 
+/* Em monitores grandes, aumenta o conteúdo em vez de sobrar espaço vazio. */
+@media (min-width: 1600px) and (min-height: 900px) {
+  .ampliar {
+    zoom: 1.25;
+  }
+}
+
 @keyframes revelar {
   from {
     transform: rotateX(-90deg);

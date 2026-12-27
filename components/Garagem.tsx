@@ -115,22 +115,22 @@ export function Garagem({
   aoVoltar: () => void;
 }) {
   return (
-    <main className="mx-auto min-h-dvh max-w-[480px] pb-6">
-      <header className="flex h-12 items-center pr-4 pl-1">
+    <main className="ampliar mx-auto w-full max-w-[480px] flex-1 pb-6 lg:max-w-[1264px] lg:pb-12">
+      <header className="flex h-12 items-center pr-4 pl-1 lg:mt-4 lg:mb-6 lg:px-8">
         <button
           type="button"
           aria-label="Voltar"
           onClick={aoVoltar}
-          className="flex size-11 items-center justify-center"
+          className="flex size-11 items-center justify-center lg:hidden"
         >
           <Icone nome={NomeDoIcone.Voltar} />
         </button>
-        <h1 className="font-placa text-[26px] font-bold">Garagem</h1>
+        <h1 className="font-placa text-[26px] font-bold lg:text-[52px]">Garagem</h1>
       </header>
-      <div className="flex flex-col gap-6 px-4">
+      <div className="flex flex-col gap-6 px-4 lg:grid lg:grid-cols-[360px_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-8 lg:px-8">
         <Carteira carteira={garagem.carteira} />
 
-        <section>
+        <section className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <div className="mb-2.5 flex items-baseline justify-between font-placa">
             <h2 className="text-[26px] leading-8 font-bold">
               {garagem.titulo}
@@ -141,7 +141,7 @@ export function Garagem({
           </div>
           {garagem.carros.length > 0 ? (
             <>
-              <ul className="grid grid-cols-2 gap-x-5 gap-y-2">
+              <ul className="grid grid-cols-2 gap-x-5 gap-y-2 lg:grid-cols-3 lg:gap-x-7 lg:gap-y-4 xl:grid-cols-4">
                 {garagem.carros.map((vaga) => (
                   <Vaga key={vaga.carro.id} {...vaga} />
                 ))}
@@ -152,7 +152,7 @@ export function Garagem({
               </p>
             </>
           ) : (
-            <p className="rounded-lg border-2 border-dashed border-chumbo px-4 py-8 text-center text-[17px] leading-6 font-medium text-balance">
+            <p className="rounded-lg border-2 border-dashed border-chumbo px-4 py-8 text-center text-[17px] lg:py-28 lg:text-xl leading-6 font-medium text-balance">
               Sua garagem está vazia. Acerte o carro do dia para estacionar o
               primeiro.
             </p>
