@@ -13,6 +13,7 @@ import { Jogo } from "@/components/Jogo";
 import { DIA_INICIAL } from "@/dominio/dia";
 import { Compartilhamento } from "@/dominio/enums";
 import type { Servicos } from "@/dominio/portas";
+import { relogioDeBrasilia } from "@/externo/relogio-de-brasilia";
 import { PROGRESSO_INICIAL, type Progresso } from "@/dominio/regras/progresso";
 import { Versao } from "@/lib/enums";
 import { CALENDARIO, carroDoDia, CARROS, OUTROS_NOMES } from "./apoio";
@@ -119,6 +120,7 @@ beforeEach(() => {
       },
       observar: () => () => {},
     },
+    relogio: relogioDeBrasilia,
     compartilhar: async (texto) => {
       compartilhados.push(texto);
       return Compartilhamento.Copiado;

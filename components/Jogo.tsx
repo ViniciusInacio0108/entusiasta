@@ -24,7 +24,7 @@ const VERSOES: Record<Versao, Paginas> = {
 export function Jogo({ servicos }: { servicos: Servicos }) {
   const { catalogo, progresso, falhou, salvar, tentarDeNovo } =
     useDados(servicos);
-  const dia = useDia();
+  const dia = useDia(servicos.relogio);
 
   if (!catalogo || !progresso || dia === null) {
     return <Abertura falhou={falhou} aoTentarDeNovo={tentarDeNovo} />;

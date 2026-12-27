@@ -17,6 +17,7 @@ const servicos: Servicos = {
     salvar: async () => {},
     observar: () => () => {},
   },
+  relogio: { dia: () => 1, observar: () => () => {} },
   compartilhar: async () => Compartilhamento.Copiado,
 };
 

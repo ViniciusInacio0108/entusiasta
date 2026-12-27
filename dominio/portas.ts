@@ -24,8 +24,16 @@ export interface RepositorioDeProgresso {
   observar(aoMudar: () => void): () => void;
 }
 
+export interface Relogio {
+  /** Número do desafio de hoje. */
+  dia(): number;
+  /** Avisa quando o dia pode ter virado. Devolve como parar. */
+  observar(aoMudar: () => void): () => void;
+}
+
 export type Servicos = {
   carros: FonteDeCarros;
   progresso: RepositorioDeProgresso;
+  relogio: Relogio;
   compartilhar: (texto: string) => Promise<Compartilhamento>;
 };
